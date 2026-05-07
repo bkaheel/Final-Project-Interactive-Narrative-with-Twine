@@ -3,18 +3,393 @@
 <head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1" name="viewport">
-<title>AdmitIQ</title>
+<title>AB Software</title>
 <style title="Twine CSS">@keyframes appear{0%{opacity:0}to{opacity:1}}@keyframes fade-in-out{0%,to{opacity:0}50%{opacity:1}}@keyframes rumble{25%{top:-0.1em}75%{top:.1em}0%,to{top:0px}}@keyframes shudder{25%{left:.1em}75%{left:-0.1em}0%,to{left:0px}}@keyframes buoy{25%{top:.25em}75%{top:-0.25em}0%,to{top:0px}}@keyframes sway{25%{left:.25em}75%{left:-0.25em}0%,to{left:0px}}@keyframes pulse{0%{transform:scale(0, 0)}20%{transform:scale(1.2, 1.2)}40%{transform:scale(0.9, 0.9)}60%{transform:scale(1.05, 1.05)}80%{transform:scale(0.925, 0.925)}to{transform:scale(1, 1)}}@keyframes zoom-in{0%{transform:scale(0, 0)}to{transform:scale(1, 1)}}@keyframes shudder-in{0%,to{transform:translateX(0em)}5%,25%,45%{transform:translateX(-1em)}15%,35%,55%{transform:translateX(1em)}65%{transform:translateX(-0.6em)}75%{transform:translateX(0.6em)}85%{transform:translateX(-0.2em)}95%{transform:translateX(0.2em)}}@keyframes rumble-in{0%,to{transform:translateY(0em)}5%,25%,45%{transform:translateY(-1em)}15%,35%,55%{transform:translateY(1em)}65%{transform:translateY(-0.6em)}75%{transform:translateY(0.6em)}85%{transform:translateY(-0.2em)}95%{transform:translateY(0.2em)}}@keyframes fidget{0%,8.1%,82.1%,31.1%,38.1%,44.1%,40.1%,47.1%,74.1%,16.1%,27.1%,72.1%,24.1%,95.1%,6.1%,36.1%,20.1%,4.1%,91.1%,14.1%,87.1%,to{left:0px;top:0px}8%,82%,31%,38%,44%{left:-1px}40%,47%,74%,16%,27%{left:1px}72%,24%,95%,6%,36%{top:-1px}20%,4%,91%,14%,87%{top:1px}}@keyframes slide-right{0%{transform:translateX(-100vw)}}@keyframes slide-left{0%{transform:translateX(100vw)}}@keyframes slide-up{0%{transform:translateY(100vh)}}@keyframes slide-down{0%{transform:translateY(-100vh)}}@keyframes fade-right{0%{opacity:0;transform:translateX(-1em)}to{opacity:1}}@keyframes fade-left{0%{opacity:0;transform:translateX(1em)}to{opacity:1}}@keyframes fade-up{0%{opacity:0;transform:translateY(1em)}to{opacity:1}}@keyframes fade-down{0%{opacity:0;transform:translateY(-1em)}to{opacity:1}}@keyframes flicker{0%,29%,31%,63%,65%,77%,79%,86%,88%,91%,93%{opacity:0}30%{opacity:.2}64%{opacity:.4}78%{opacity:.6}87%{opacity:.8}92%,to{opacity:1}}@keyframes blur{0%{filter:blur(2rem);opacity:0}25%{opacity:1}to{filter:blur(0rem);opacity:1}}.dom-debug-mode tw-story,.dom-debug-mode tw-passage,.dom-debug-mode tw-sidebar,.dom-debug-mode tw-include,.dom-debug-mode tw-hook,.dom-debug-mode tw-expression,.dom-debug-mode tw-link,.dom-debug-mode tw-dialog,.dom-debug-mode tw-columns,.dom-debug-mode tw-column,.dom-debug-mode tw-align{outline:1px solid #f5a3da;min-height:32px;display:block !important}.dom-debug-mode tw-story::before,.dom-debug-mode tw-passage::before,.dom-debug-mode tw-sidebar::before,.dom-debug-mode tw-include::before,.dom-debug-mode tw-hook::before,.dom-debug-mode tw-expression::before,.dom-debug-mode tw-link::before,.dom-debug-mode tw-dialog::before,.dom-debug-mode tw-columns::before,.dom-debug-mode tw-column::before,.dom-debug-mode tw-align::before{position:absolute;top:0;left:0;height:16px;background-color:#f5a3da;color:#000;font-size:16px;font-weight:normal;font-style:normal;font-family:monospace;display:inline-block;line-height:100%;white-space:pre;z-index:999997}.dom-debug-mode tw-story:hover,.dom-debug-mode tw-passage:hover,.dom-debug-mode tw-sidebar:hover,.dom-debug-mode tw-include:hover,.dom-debug-mode tw-hook:hover,.dom-debug-mode tw-expression:hover,.dom-debug-mode tw-link:hover,.dom-debug-mode tw-dialog:hover,.dom-debug-mode tw-columns:hover,.dom-debug-mode tw-column:hover,.dom-debug-mode tw-align:hover{outline:1px solid #fc9}.dom-debug-mode tw-story:hover::before,.dom-debug-mode tw-passage:hover::before,.dom-debug-mode tw-sidebar:hover::before,.dom-debug-mode tw-include:hover::before,.dom-debug-mode tw-hook:hover::before,.dom-debug-mode tw-expression:hover::before,.dom-debug-mode tw-link:hover::before,.dom-debug-mode tw-dialog:hover::before,.dom-debug-mode tw-columns:hover::before,.dom-debug-mode tw-column:hover::before,.dom-debug-mode tw-align:hover::before{background-color:#fc9;transition:background-color 1s}.dom-debug-mode tw-passage,.dom-debug-mode tw-include,.dom-debug-mode tw-hook,.dom-debug-mode tw-expression,.dom-debug-mode tw-link,.dom-debug-mode tw-dialog,.dom-debug-mode tw-columns,.dom-debug-mode tw-column,.dom-debug-mode tw-align{padding:1em;margin:0}.dom-debug-mode tw-story::before{content:'<tw-story tags="' attr(tags) '">'}.dom-debug-mode tw-passage::before{top:-16px;content:'<tw-passage tags="' attr(tags) '">'}.dom-debug-mode tw-sidebar::before{top:-16px;content:"<tw-sidebar>"}.dom-debug-mode tw-hook::before{content:'<tw-hook name="' attr(name) '">'}.dom-debug-mode tw-expression::before{content:'<tw-expression name="' attr(name) '">'}.dom-debug-mode tw-link::before{content:'<tw-link name="' attr(name) '">'}.dom-debug-mode tw-dialog::before{content:"<tw-dialog>"}.dom-debug-mode tw-columns::before{content:"<tw-columns>"}.dom-debug-mode tw-column::before{content:"<tw-column>"}.dom-debug-mode tw-align::before{content:"<tw-align>"}.dom-debug-mode tw-include::before{content:'<tw-include type="' attr(type) '" name="' attr(name) '">'}tw-open-button[goto]{display:none}.debug-mode tw-open-button[replay],.debug-mode tw-open-button[goto]{display:inline}.debug-mode tw-expression{display:inline-block !important}.debug-mode tw-expression[type=variable]::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"$" attr(name)}.debug-mode tw-expression[type=tempVariable]::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"_" attr(name)}.debug-mode tw-expression[return=boolean]{background-color:rgba(179,179,179,.2)}.debug-mode tw-expression[return=array]{background-color:rgba(255,102,102,.2)}.debug-mode tw-expression[return=dataset]{background-color:rgba(255,128,0,.2)}.debug-mode tw-expression[return=number]{background-color:rgba(255,179,102,.2)}.debug-mode tw-expression[return=datamap]{background-color:rgba(255,255,102,.2)}.debug-mode tw-expression[return=changer]{background-color:rgba(179,255,102,.2)}.debug-mode tw-expression[return=lambda]{background-color:rgba(102,255,102,.2)}.debug-mode tw-expression[return=hookname]{background-color:rgba(102,255,204,.2)}.debug-mode tw-expression[return=string]{background-color:rgba(102,255,255,.2)}.debug-mode tw-expression[return=datatype]{background-color:rgba(102,153,255,.2)}.debug-mode tw-expression[return=gradient],.debug-mode tw-expression[return=colour]{background-color:rgba(204,102,255,.2)}.debug-mode tw-expression[return=instant],.debug-mode tw-expression[return=macro]{background-color:rgba(240,117,199,.2)}.debug-mode tw-expression[return=command]{background-color:rgba(153,153,255,.2)}.debug-mode tw-expression.false{background-color:rgba(255,0,0,.2) !important}.debug-mode tw-expression[type=macro]::before{content:"(" attr(name) ":)";padding:0 .5rem;font-size:1rem;vertical-align:middle;line-height:normal;background-color:inherit;border:1px solid rgba(255,255,255,.5)}.debug-mode tw-expression[title]:not([title=""]){cursor:help}.debug-mode tw-hook{background-color:rgba(0,85,255,.1) !important}.debug-mode tw-hook::before{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"["}.debug-mode tw-hook::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"]"}.debug-mode tw-hook[name]::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"]<" attr(name) "|"}.debug-mode tw-pseudo-hook{background-color:rgba(255,170,0,.1) !important}.debug-mode tw-collapsed::before{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"{"}.debug-mode tw-collapsed::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"}"}.debug-mode tw-verbatim::before,.debug-mode tw-verbatim::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:"`"}.debug-mode tw-align[style*="text-align: center"]{background:linear-gradient(to right, hsla(14, 100%, 87%, 0) 0%, hsla(14, 100%, 87%, 0.25) 50%, hsla(14, 100%, 87%, 0) 100%)}.debug-mode tw-align[style*="text-align: left"]{background:linear-gradient(to right, hsla(14, 100%, 87%, 0.25) 0%, hsla(14, 100%, 87%, 0) 100%)}.debug-mode tw-align[style*="text-align: right"]{background:linear-gradient(to right, hsla(14, 100%, 87%, 0) 0%, hsla(14, 100%, 87%, 0.25) 100%)}.debug-mode tw-column{background-color:rgba(189,228,255,.2)}.debug-mode tw-enchantment{animation:enchantment .5s infinite;border:1px solid}.debug-mode tw-link::after,.debug-mode tw-broken-link::after{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:attr(passage-name)}.debug-mode tw-include{background-color:rgba(204,128,51,.1)}.debug-mode tw-include::before{font-size:.8rem;padding-left:.2rem;padding-right:.2rem;vertical-align:top;content:attr(type) ' "' attr(name) '"'}.debug-dialogs tw-backdrop:not(.eval-replay):not(.harlowe-crash){pointer-events:none;opacity:.1}tw-eval-replay tw-eval-code,tw-eval-replay tw-eval-explanation{max-height:20vh;overflow:auto;margin:10px auto}tw-eval-replay tw-eval-code{display:block;font-family:monospace;padding-bottom:1ex;border-bottom:2px solid gray}tw-eval-replay tw-eval-explanation{display:block;text-align:center}tw-eval-replay tw-eval-explanation>code{white-space:pre-wrap}tw-eval-replay tw-eval-explanation>code.from-block{width:40%;display:inline-block;text-align:left;max-height:4em;overflow-wrap:anywhere;overflow-y:scroll}tw-eval-replay tw-eval-explanation>code.from-block~.to-desc{width:calc(40% - 2em);margin-left:2em;display:inline-block}tw-eval-replay tw-eval-explanation>code.from-block+span::after{content:"..."}tw-eval-replay tw-eval-explanation>code.from-inline{text-align:right}tw-eval-replay tw-eval-explanation>:nth-child(2){white-space:pre}tw-eval-replay tw-eval-explanation>.to-desc{text-align:left}tw-eval-replay tw-eval-explanation>table{width:100%;margin-top:1em}tw-eval-replay tw-eval-explanation>table td{white-space:pre-wrap !important;word-wrap:anywhere}tw-eval-replay tw-eval-reason{text-align:center;font-size:80%;font-style:italic;display:block}tw-eval-replay tw-eval-it{text-align:center;font-size:80%;display:block}tw-eval-replay tw-dialog-links{display:-ms-flexbox;display:flex;-ms-flex-pack:distribute;justify-content:space-around}@keyframes enchantment{0%,to{border-color:#ffb366}50%{border-color:#6fc}}tw-debugger{position:fixed;box-sizing:border-box;bottom:0;right:0;z-index:999999;min-width:14em;min-height:1em;padding:0em .5em .5em 1em;font-size:1.25em;font-family:sans-serif;color:#262626;background-color:#fff;border-left:solid #262626 2px;border-top:solid #262626 2px;border-top-left-radius:.5em;opacity:1}tw-debugger.fade-panel:not(:hover){opacity:.33}tw-debugger.theme-dark{color:#d9d9d9;background-color:#000}tw-debugger.theme-dark{border-color:#d9d9d9 rgba(0,0,0,0) rgba(0,0,0,0) #d9d9d9}tw-debugger select{margin-right:1em;width:12em}tw-debugger button,tw-debugger tw-link{border-radius:3px;border:solid #999 1px;margin:auto 4px;color:#262626;background-color:#fff;cursor:pointer}tw-debugger button.enabled,tw-debugger tw-link.enabled{color:#000;background-color:#d9d9d9;box-shadow:inset #999 3px 5px .5em}tw-debugger.theme-dark button,tw-debugger.theme-dark tw-link{color:#d9d9d9;background-color:#000;border-color:#666}tw-debugger.theme-dark button.enabled,tw-debugger.theme-dark tw-link.enabled{color:#e6e6e6;background-color:#424242;box-shadow:inset #666 3px 5px .5em}tw-debugger button{font-size:1em;overflow-x:hidden;text-overflow:ellipsis;white-space:pre}tw-debugger tw-link{font-size:1.25em;border-radius:16px;border-style:solid;border-width:2px;text-align:center;padding:0px 8px;display:block}tw-debugger tw-link:hover{border-color:#262626;color:#262626}tw-debugger.theme-dark tw-link:hover{border-color:#d9d9d9;color:#d9d9d9}tw-debugger tw-dialog{background-color:#fff;color:#000;font-size:1.25em}tw-debugger.theme-dark tw-dialog{background-color:#000;color:#e6e6e6}tw-debugger .panel{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;position:absolute;bottom:100%;left:-2px;right:0;padding:1em;overflow-y:scroll;overflow-x:hidden;border:inherit;box-sizing:content-box;background-color:#fff;border-bottom:solid #999 2px;border-top-left-radius:.5em;border-bottom-left-radius:.5em;font-size:.8em}tw-debugger .panel:empty,tw-debugger .panel[hidden]{display:none}tw-debugger.theme-dark .panel{background-color:#000;border-bottom-color:#666}tw-debugger .panel-source .panel-row-buttons{width:2rem}tw-debugger .panel-source .source-tags{width:20%;font-style:italic}tw-debugger .panel-row-source td{font-family:monospace;font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:8rem;padding:1rem}tw-debugger .panel-rows{width:100%;overflow-x:scroll}tw-debugger .panel-rows>*{display:table-row}tw-debugger .panel-rows>div:nth-of-type(2n){background-color:#e6e6e6}tw-debugger .panel-tools .panel-rows>*,tw-debugger .panel-options .panel-rows>*{margin-top:.4rem;display:block}tw-debugger.theme-dark .panel-rows>div:nth-of-type(2n){background-color:#212121}tw-debugger .panel-row-buttons{text-align:right}tw-debugger .panel-variables .panel-rows:empty::before{content:"~ No variables ~";font-style:italic;color:#575757;text-align:center}tw-debugger .panel-enchantments .panel-rows:empty::before{content:"~ No enchantments ~";font-style:italic;color:#575757;text-align:center}tw-debugger .panel-errors .panel-rows:empty::before{content:"~ No errors... for now. ~";font-style:italic;color:#575757;text-align:center}tw-debugger .panel-errors .panel-rows:empty+.panel-errors-bottom{display:none}tw-debugger.theme-dark .panel-variables .panel-rows:empty::before,tw-debugger.theme-dark .panel-enchantments .panel-rows:empty::before,tw-debugger.theme-dark .panel-errors .panel-rows:empty::before{color:#a8a8a8}tw-debugger .panel-rows:empty+.panel-variables-bottom{display:none}tw-debugger th[data-col]{text-decoration:underline;cursor:pointer}tw-debugger th[data-col][data-order=asc]::after{content:"↓"}tw-debugger th[data-col][data-order=desc]::after{content:"↑"}tw-debugger .panel-storylets:not(.panel-exclusive) .storylet-exclusive,tw-debugger .panel-storylets:not(.panel-urgent) .storylet-urgent{display:none}tw-debugger .storylet-exclusive,tw-debugger .storylet-urgent,tw-debugger .storylet-open{text-align:center}tw-debugger .panel-variables-bottom{padding-top:5px}tw-debugger .enchantment-row{min-height:1.5em}tw-debugger .variable-path{opacity:.4}tw-debugger .temporary-variable-scope,tw-debugger .enchantment-local{font-family:sans-serif;font-weight:normal;opacity:.8;font-size:.75em}tw-debugger .temporary-variable-scope:not(:empty)::before,tw-debugger .enchantment-local:not(:empty)::before{content:" in "}tw-debugger .variable-name,tw-debugger .enchantment-name{font-family:monospace;font-weight:bold}tw-debugger .variable-type{color:#575757;font-weight:normal;text-overflow:ellipsis;overflow:hidden;max-width:10em}tw-debugger.theme-dark .variable-type{color:#a8a8a8}tw-debugger .error-row{display:table-row;background-color:rgba(230,101,204,.3)}tw-debugger .error-row:nth-of-type(2n){background-color:rgba(237,145,219,.3)}tw-debugger .error-row>*{display:table-cell;padding:.25em .5em}tw-debugger .error-row .error-message[title]:not([title=""]){cursor:help}tw-debugger .error-row .error-passage{color:#575757}tw-debugger.theme-dark .error-row .error-passage{color:#a8a8a8}tw-debugger .storylet-row{background-color:rgba(193,240,225,.3)}tw-debugger .storylet-row:nth-child(2n){background-color:rgba(152,231,204,.3)}tw-debugger .storylet-row.storylet-closed{font-style:italic;background-color:#fff}tw-debugger .storylet-row.storylet-closed:nth-child(2n){background-color:#e6e6e6}tw-debugger .storylet-row.storylet-closed>:not(.storylet-lambda){opacity:.6}.storylet-error tw-debugger .storylet-row{background-color:rgba(230,101,204,.3)}.storylet-error tw-debugger .storylet-row:nth-child(2n){background-color:rgba(237,145,219,.3)}tw-debugger .storylet-row .storylet-name,tw-debugger .storylet-row .storylet-value{display:inline-block;width:50%}tw-debugger .storylet-row .storylet-lambda{font-family:monospace;font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere}tw-debugger.theme-dark .storylet-row.storylet-closed{background-color:#000}tw-debugger.theme-dark .storylet-row.storylet-closed:nth-child(2n){background-color:#212121}tw-debugger .tabs{padding-bottom:.5em}tw-debugger .tab{border-radius:0px 0px .5em .5em;border-top:none;top:-2px}tw-debugger .resizer-h{position:absolute;height:14em;border-left:2px solid #999;border-right:2px solid #999;top:10px;left:4px;width:8px;cursor:ew-resize}tw-debugger.theme-dark .resizer-h{border-color:rgba(0,0,0,0) #666}tw-debugger .resizer-v{position:absolute;height:8px;border-top:2px solid #999;border-bottom:2px solid #999;margin-bottom:4px;top:4px;left:10px;width:95%;cursor:ns-resize;box-sizing:border-box}tw-debugger.theme-dark .resizer-v{border-color:#666 rgba(0,0,0,0)}tw-debugger mark{color:inherit;background-color:rgba(101,230,230,.3) !important}tw-dialog{z-index:999997;border:#fff solid 2px;padding:2em;color:#fff;background-color:#000;display:block}@media(min-width: 576px){tw-dialog{max-width:50vw}}tw-dialog input[type=text]{font-size:inherit;width:100%;border:solid #fff !important}tw-dialog-links{text-align:right;display:-ms-flexbox;display:flex;-ms-flex-pack:end;justify-content:flex-end}tw-backdrop{z-index:999996;position:fixed;top:0;left:0;right:0;bottom:0;background-color:rgba(0,0,0,.8);display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center}tw-backdrop~tw-backdrop{display:none}tw-link,.enchantment-link{cursor:pointer;color:#4169e1;font-weight:bold;text-decoration:none;transition:color .2s ease-in-out}tw-passage [style^=color] tw-link:not(:hover),tw-passage [style*=" color"] tw-link:not(:hover),tw-passage [style^=color][hover=true] tw-link:hover,tw-passage [style*=" color"][hover=true] tw-link:hover,tw-passage [style^=color] .enchantment-link:not(:hover),tw-passage [style*=" color"] .enchantment-link:not(:hover),tw-passage [style^=color][hover=true] .enchantment-link:hover,tw-passage [style*=" color"][hover=true] .enchantment-link:hover{color:inherit}tw-link:hover,.enchantment-link:hover{color:#00bfff}tw-link:active,.enchantment-link:active{color:#dd4b39}.visited{color:#6941e1}tw-passage [style^=color] .visited:not(:hover),tw-passage [style*=" color"] .visited:not(:hover),tw-passage [style^=color][hover=true] .visited:hover,tw-passage [style*=" color"][hover=true] .visited:hover{color:inherit}.visited:hover{color:#e3e}tw-broken-link{color:#933;border-bottom:2px solid #933;cursor:not-allowed}tw-passage [style^=color] tw-broken-link:not(:hover),tw-passage [style*=" color"] tw-broken-link:not(:hover),tw-passage [style^=color][hover=true] tw-broken-link:hover,tw-passage [style*=" color"][hover=true] tw-broken-link:hover{color:inherit}tw-link.enchantment-mouseover,.link.enchantment-mouseover,tw-expression.enchantment-mouseover>tw-link{color:inherit;font-weight:inherit;transition:none;cursor:inherit;border-bottom:2px dashed #999}tw-link.enchantment-mouseover:hover,tw-link.enchantment-mouseover:active,.link.enchantment-mouseover:hover,.link.enchantment-mouseover:active,tw-expression.enchantment-mouseover>tw-link:hover,tw-expression.enchantment-mouseover>tw-link:active{color:inherit}tw-link.enchantment-mouseover.enchantment-button,.link.enchantment-mouseover.enchantment-button,tw-expression.enchantment-mouseover>tw-link.enchantment-button{border-style:dashed}tw-link.enchantment-mouseout,.link.enchantment-mouseout,tw-expression.enchantment-mouseout>tw-link{color:inherit;font-weight:inherit;transition:none;cursor:inherit;border:rgba(64,149,191,.6) 1px solid;border-radius:.2em}tw-link.enchantment-mouseout:hover,tw-link.enchantment-mouseout:active,.link.enchantment-mouseout:hover,.link.enchantment-mouseout:active,tw-expression.enchantment-mouseout>tw-link:hover,tw-expression.enchantment-mouseout>tw-link:active{color:inherit}tw-link.enchantment-mouseout:hover,.link.enchantment-mouseout:hover,tw-expression.enchantment-mouseout>tw-link:hover{background-color:rgba(175,197,207,.75);border:rgba(0,0,0,0) 1px solid}tw-link.enchantment-dblclick,.link.enchantment-dblclick,tw-expression.enchantment-dblclick>tw-link{color:inherit;font-weight:inherit;transition:none;cursor:inherit;cursor:pointer;border:2px solid #999;border-radius:0}tw-link.enchantment-dblclick:hover,tw-link.enchantment-dblclick:active,.link.enchantment-dblclick:hover,.link.enchantment-dblclick:active,tw-expression.enchantment-dblclick>tw-link:hover,tw-expression.enchantment-dblclick>tw-link:active{color:inherit}tw-link.enchantment-dblclick:active,.link.enchantment-dblclick:active,tw-expression.enchantment-dblclick>tw-link:active{background-color:#999}tw-link.enchantment-button,.link.enchantment-button,.enchantment-button:not(.link) tw-link,.enchantment-button:not(.link) .link{border-radius:16px;border-style:solid;border-width:2px;text-align:center;padding:0px 8px;display:block}.enchantment-button{display:block}.enchantment-clickblock{cursor:pointer;width:100%;height:100%;display:block}.enchantment-clickblock>:not(tw-enchantment)::after{content:"";width:100%;height:100%;top:0;left:0;display:block;box-sizing:border-box;position:absolute;pointer-events:none;color:rgba(65,105,225,.5);transition:color .2s ease-in-out}.enchantment-clickblock>:not(tw-enchantment):hover::after{color:rgba(0,191,255,.5)}.enchantment-clickblock>:not(tw-enchantment):active::after{color:rgba(222,78,59,.5)}.enchantment-clickblock>:not(tw-enchantment)::after{box-shadow:inset 0 0 0 .5vmax}.enchantment-clickblock>tw-passage::after,.enchantment-clickblock>tw-sidebar::after{box-shadow:0 0 0 .5vmax}.enchantment-mouseoverblock>:not(tw-enchantment)::after{content:"";width:100%;height:100%;top:0;left:0;display:block;box-sizing:border-box;position:absolute;pointer-events:none;border:2px dashed #999}.enchantment-mouseoutblock>:not(tw-enchantment)::after{content:"";width:100%;height:100%;top:0;left:0;display:block;box-sizing:border-box;position:absolute;pointer-events:none;border:rgba(64,149,191,.6) 2px solid}.enchantment-mouseoutblock:hover>:not(tw-enchantment)::after{content:"";width:100%;height:100%;top:0;left:0;display:block;box-sizing:border-box;position:absolute;pointer-events:none;background-color:rgba(175,197,207,.75);border:rgba(0,0,0,0) 2px solid;border-radius:.2em}.enchantment-dblclickblock>:not(tw-enchantment)::after{content:"";width:100%;height:100%;top:0;left:0;display:block;box-sizing:border-box;position:absolute;pointer-events:none;cursor:pointer;border:2px solid #999}tw-dialog-links{padding-top:1.5em}tw-dialog-links tw-link{border-radius:16px;border-style:solid;border-width:2px;text-align:center;padding:0px 8px;display:block;display:inline-block}html{margin:0;height:100%;overflow-x:hidden}*,:before,:after{position:relative;box-sizing:inherit}body{margin:0;height:100%}tw-storydata{display:none}tw-story{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;font:100% Georgia,serif;box-sizing:border-box;width:100%;min-height:100%;font-size:1.5em;line-height:1.5em;padding:5% 5%;overflow:hidden;background-color:#000;color:#fff}tw-story [style*=content-box] *{box-sizing:border-box}@media(min-width: 576px){tw-story{padding:5% 20%}}tw-story tw-consecutive-br{display:block;height:1.6ex;visibility:hidden}tw-story select{background-color:rgba(0,0,0,0);font:inherit;border-style:solid;padding:2px}tw-story select:not([disabled]){color:inherit}tw-story textarea{resize:none;background-color:rgba(0,0,0,0);font:inherit;color:inherit;border-style:none;padding:2px}tw-story input[type=text]{background-color:rgba(0,0,0,0);font:inherit;color:inherit;border-style:none}tw-story input[type=checkbox]{transform:scale(1.5);margin:0 .5em .5em .5em;vertical-align:middle}tw-story tw-noscript{animation:appear .8s}tw-passage{display:block}tw-sidebar{text-align:center;display:-ms-flexbox;display:flex;-ms-flex-pack:justify;justify-content:space-between}@media(min-width: 576px){tw-sidebar{left:-5em;width:3em;position:absolute;-ms-flex-direction:column;flex-direction:column}tw-enchantment[style*=width]>tw-sidebar{width:inherit}}tw-icon{display:inline-block;margin:.5em 0;font-size:66px;font-family:"Verdana",sans-serif}tw-icon[alt]{opacity:.2;cursor:pointer}tw-icon[alt]:hover{opacity:.4}tw-icon[data-label]::after{font-weight:bold;content:attr(data-label);font-size:20px;bottom:-20px;left:-50%;white-space:nowrap}tw-meter{display:block}tw-hook:empty,tw-expression:empty{display:none}tw-error{display:inline-block;border-radius:.2em;padding:.2em;font-size:1rem;cursor:help;white-space:pre-wrap}tw-error.error{background-color:rgba(223,58,190,.6);color:#fff}tw-error.warning{background-color:rgba(223,140,58,.6);color:#fff;display:none}.debug-mode tw-error.warning{display:inline}tw-error-explanation{display:block;font-size:.8rem;line-height:1rem}tw-open-button,tw-folddown{cursor:pointer;line-height:0em;border-radius:4px;border:1px solid rgba(255,255,255,.5);font-size:.8rem;margin:0 .2rem;padding:3px;white-space:pre}tw-folddown::after{content:"▶"}tw-folddown.open::after{content:"▼"}tw-open-button[replay]{display:none}tw-error tw-open-button,tw-eval-replay tw-open-button{display:inline !important}tw-open-button::after{content:attr(label)}tw-notifier{border-radius:.2em;padding:.2em;font-size:1rem;background-color:rgba(223,182,58,.4);display:none}.debug-mode tw-notifier{display:inline}tw-notifier::before{content:attr(message)}tw-colour{border:1px solid #000;display:inline-block;width:1em;height:1em}tw-enchantment:empty{display:none}h1{font-size:3em}h2{font-size:2.25em}h3{font-size:1.75em}h1,h2,h3,h4,h5,h6{line-height:1em;margin:.3em 0 .6em 0}pre{font-size:1rem;line-height:initial}small{font-size:70%}big{font-size:120%}mark{color:rgba(0,0,0,.6);background-color:#ff9}ins{color:rgba(0,0,0,.6);background-color:rgba(255,242,204,.5);border-radius:.5em;box-shadow:0em 0em .2em #ffe699;text-decoration:none}center{text-align:center;margin:0 auto;width:60%}blink{text-decoration:none;animation:fade-in-out 1s steps(1, end) infinite alternate}tw-align{display:block}tw-columns{display:-ms-flexbox;display:flex;-ms-flex-direction:row;flex-direction:row;-ms-flex-pack:justify;justify-content:space-between}.transition-in{animation:appear 0ms step-start}.transition-out{animation:appear 0ms step-end}[data-t8n^=dissolve].transition-in,[data-t8n=fade].transition-in{animation:appear .8s}[data-t8n^=dissolve].transition-out,[data-t8n=fade].transition-out{animation:appear .8s reverse}[data-t8n^=shudder].transition-in{display:inline-block !important;animation:shudder-in .8s}[data-t8n^=shudder].transition-out{display:inline-block !important;animation:shudder-in .8s reverse}[data-t8n^=rumble].transition-in{display:inline-block !important;animation:rumble-in .8s}[data-t8n^=rumble].transition-out{display:inline-block !important;animation:rumble-in .8s reverse}[data-t8n^=pulse].transition-in{animation:pulse .8s;display:inline-block !important}[data-t8n^=pulse].transition-out{animation:pulse .8s reverse;display:inline-block !important}[data-t8n^=zoom].transition-in{animation:zoom-in .8s;display:inline-block !important}[data-t8n^=zoom].transition-out{animation:zoom-in .8s reverse;display:inline-block !important}[data-t8n^=blur].transition-in{animation:blur .8s;display:inline-block !important}[data-t8n^=blur].transition-out{animation:blur .8s reverse;display:inline-block !important}[data-t8n^=slideleft].transition-in{animation:slide-left .8s;display:inline-block !important}[data-t8n^=slideleft].transition-out{animation:slide-right .8s reverse;display:inline-block !important}[data-t8n^=slideright].transition-in{animation:slide-right .8s;display:inline-block !important}[data-t8n^=slideright].transition-out{animation:slide-left .8s reverse;display:inline-block !important}[data-t8n^=slideup].transition-in{animation:slide-up .8s;display:inline-block !important}[data-t8n^=slideup].transition-out{animation:slide-down .8s reverse;display:inline-block !important}[data-t8n^=slidedown].transition-in{animation:slide-down .8s;display:inline-block !important}[data-t8n^=slidedown].transition-out{animation:slide-up .8s reverse;display:inline-block !important}[data-t8n^=fadeleft].transition-in{animation:fade-left .8s;display:inline-block !important}[data-t8n^=fadeleft].transition-out{animation:fade-right .8s reverse;display:inline-block !important}[data-t8n^=faderight].transition-in{animation:fade-right .8s;display:inline-block !important}[data-t8n^=faderight].transition-out{animation:fade-left .8s reverse;display:inline-block !important}[data-t8n^=fadeup].transition-in{animation:fade-up .8s;display:inline-block !important}[data-t8n^=fadeup].transition-out{animation:fade-down .8s reverse;display:inline-block !important}[data-t8n^=fadedown].transition-in{animation:fade-down .8s;display:inline-block !important}[data-t8n^=fadedown].transition-out{animation:fade-up .8s reverse;display:inline-block !important}[data-t8n^=flicker].transition-in{animation:flicker .8s}[data-t8n^=flicker].transition-out{animation:flicker .8s reverse}
 </style>
 </head>
 <body>
-<tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play AdmitIQ.</tw-noscript></noscript></tw-story>
-<tw-storydata name="AdmitIQ" startnode="1" creator="Twine" creator-version="2.11.1" format="Harlowe" format-version="3.3.9" ifid="D4E5F6A7-B8C9-0123-DEFA-456789012345" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css"></style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="Start" tags="" position="500,100" size="100,100">
-(set: $timeRemaining to 2)
+<tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play AB Software.</tw-noscript></noscript></tw-story>
+<tw-storydata name="AB Software" startnode="1" creator="Twine" creator-version="2.11.1" format="Harlowe" format-version="3.3.9" ifid="D4E5F6A7-B8C9-0123-DEFA-456789012345" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">.dossier {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2em 0;
+  font-family: 'Georgia', serif;
+  color: #e8e0d0;
+}
+
+.system-message {
+  border: 1px solid #4a6a4a;
+  background: #0a140a;
+  margin: 1.2em 0;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85em;
+}
+
+.system-header {
+  background: #1a2e1a;
+  padding: 0.4em 0.8em;
+  display: flex;
+  justify-content: space-between;
+  color: #7abf7a;
+  letter-spacing: 0.08em;
+  font-size: 0.9em;
+}
+
+.system-body {
+  padding: 0.8em 1em;
+  line-height: 1.7;
+  color: #c8d8c8;
+}
+
+.status {
+  color: #5abf5a;
+}
+
+.accent {
+  color: #f0b040;
+  font-weight: bold;
+}
+
+.budget-row {
+  display: flex;
+  gap: 1em;
+  margin: 1.2em 0;
+  flex-wrap: wrap;
+}
+
+.budget-tile {
+  flex: 1;
+  min-width: 120px;
+  border: 1px solid #4a5a6a;
+  background: #0e1620;
+  padding: 0.6em 1em;
+  text-align: center;
+}
+
+.budget-tile.depleted {
+  border-color: #6a2a2a;
+  background: #1a0808;
+  color: #a06060;
+}
+
+.budget-tile.career-stable { border-color: #3a6a3a; background: #0a1a0a; }
+.budget-tile.career-warning { border-color: #8a7a20; background: #1a1500; color: #d4c060; }
+.budget-tile.career-risk { border-color: #8a4a20; background: #1a0c00; color: #d47840; }
+.budget-tile.career-damaged { border-color: #8a2020; background: #1a0000; color: #d44040; }
+
+.budget-tile .label {
+  font-size: 0.7em;
+  letter-spacing: 0.06em;
+  color: #8090a0;
+  text-transform: uppercase;
+  margin-bottom: 0.2em;
+}
+
+.budget-tile .value {
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+.applicant-card {
+  border: 1px solid #3a4a5a;
+  margin: 1em 0;
+  background: #080e16;
+}
+
+.applicant-header {
+  background: #101e2e;
+  padding: 0.6em 1em;
+  border-bottom: 1px solid #2a3a4a;
+}
+
+.applicant-header h2, .applicant-header h3 {
+  margin: 0 0 0.2em 0;
+  color: #c8d8f0;
+  font-size: 1.1em;
+}
+
+.applicant-meta {
+  font-size: 0.75em;
+  color: #607080;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.applicant-body {
+  padding: 0.8em 1em;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+.applicant-body h4 {
+  color: #8090a0;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 0.8em 0 0.2em 0;
+  font-weight: normal;
+}
+
+.applicant-body p { margin: 0 0 0.3em 0; }
+
+.score-badge {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8em;
+  padding: 0.2em 0.5em;
+  letter-spacing: 0.06em;
+  font-weight: bold;
+}
+
+.score-badge.admit { color: #60d060; border: 1px solid #30a030; background: #051005; }
+.score-badge.reject { color: #d06060; border: 1px solid #a03030; background: #100505; }
+.score-badge.boundary { color: #d0b040; border: 1px solid #a08020; background: #100e00; }
+
+.flag-pill {
+  display: inline-block;
+  font-size: 0.7em;
+  background: #1a2a3a;
+  color: #8090a0;
+  padding: 0.15em 0.5em;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4em;
+}
+
+.outcome-banner {
+  font-family: 'Courier New', monospace;
+  font-size: 1.1em;
+  letter-spacing: 0.1em;
+  padding: 0.6em 1em;
+  font-weight: bold;
+  text-align: center;
+}
+
+.outcome-banner.admit {
+  background: #051a05;
+  color: #50c050;
+  border: 1px solid #208020;
+}
+
+.outcome-banner.reject {
+  background: #1a0505;
+  color: #c05050;
+  border: 1px solid #802020;
+}
+
+.thought {
+  background: #08080e;
+  border-left: 3px solid #2a3a5a;
+  padding: 0.8em 1.2em;
+  margin: 1em 0;
+  font-style: italic;
+  color: #c0c8d8;
+  line-height: 1.75;
+  font-size: 0.95em;
+}
+
+.thought p { margin: 0.5em 0; }
+.thought p:first-child { margin-top: 0; }
+.thought p:last-child { margin-bottom: 0; }
+
+.thought em { color: #e8d890; font-style: normal; }
+
+.note-warning {
+  background: #140e00;
+  border: 1px solid #6a5010;
+  color: #c8a040;
+  padding: 0.5em 0.8em;
+  font-size: 0.85em;
+  margin: 0.8em 0;
+  font-family: 'Courier New', monospace;
+}
+
+.feature-list {
+  background: #050a0e;
+  border: 1px solid #1a2a3a;
+  padding: 0.8em 1em;
+  margin: 0.8em 0;
+  font-family: 'Courier New', monospace;
+  font-size: 0.82em;
+  line-height: 1.9;
+  color: #a0b8c8;
+}
+
+.feature-list ol { margin: 0; padding-left: 1.4em; }
+.feature-list li { margin-bottom: 0.2em; }
+.feature-list p { margin: 0.3em 0; }
+
+.weight {
+  color: #607080;
+  font-size: 0.9em;
+}
+
+.email-block {
+  border: 1px solid #3a3a3a;
+  background: #0a0a0a;
+  margin: 1em 0;
+  font-size: 0.88em;
+}
+
+.email-block.warning { border-color: #6a5010; background: #0e0c00; }
+.email-block.urgent { border-color: #8a2020; background: #110000; }
+
+.email-block .from {
+  padding: 0.4em 0.8em;
+  background: #121212;
+  font-size: 0.8em;
+  color: #708090;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.email-block h3 {
+  margin: 0.4em 0.8em 0.2em;
+  font-size: 0.95em;
+  color: #c0c8d8;
+}
+
+.email-block p {
+  margin: 0.3em 0.8em;
+  color: #a0a8b0;
+  line-height: 1.6;
+}
+
+.email-block .signature {
+  padding: 0.4em 0.8em;
+  font-size: 0.8em;
+  color: #506070;
+  border-top: 1px solid #2a2a2a;
+  margin-top: 0.5em;
+}
+
+.training-revelation {
+  background: #050a05;
+  border: 1px solid #2a4a2a;
+  padding: 0.8em 1em;
+  margin: 0.8em 0;
+  font-family: 'Courier New', monospace;
+  font-size: 0.82em;
+  line-height: 1.8;
+  color: #8ab88a;
+}
+
+.training-revelation h3 {
+  color: #5a9a5a;
+  font-size: 0.85em;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.6em 0;
+}
+
+.scene-intro {
+  line-height: 1.75;
+  color: #c8d0d8;
+}
+
+.scene-intro p { margin: 0.7em 0; }
+.scene-intro ul { margin: 0.5em 0; padding-left: 1.5em; }
+.scene-intro li { margin-bottom: 0.4em; }
+
+.time-jump {
+  text-align: center;
+  padding: 1em;
+  border: 1px solid #2a3a4a;
+  background: #050a10;
+  margin-bottom: 1em;
+}
+
+.tj-label {
+  font-size: 0.7em;
+  color: #607080;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tj-date {
+  font-size: 1.1em;
+  color: #a0b8d0;
+  margin-top: 0.2em;
+  font-family: 'Courier New', monospace;
+}
+
+.ending-box {
+  border: 1px solid #4a4a6a;
+  background: #08080e;
+  padding: 1.2em;
+  text-align: center;
+  margin: 1.5em 0 1em;
+}
+
+.ending-box h2 {
+  margin: 0 0 0.3em;
+  color: #a0a8d0;
+  font-size: 1.2em;
+}
+
+.ending-subtitle {
+  font-size: 0.9em;
+  color: #606878;
+  font-style: italic;
+}
+
+.replay-note {
+  text-align: center;
+  font-size: 0.82em;
+  color: #505870;
+  font-style: italic;
+  margin: 0.5em 0 1em;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.03em;
+}
+
+.choices-header {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #607080;
+  margin: 1.5em 0 0.5em;
+}
+
+.choices-row tw-link, .choices-row a {
+  display: block;
+  padding: 0.5em 0.8em;
+  margin: 0.4em 0;
+  border: 1px solid #2a3a4a;
+  background: #08101a;
+  color: #80a8d0 !important;
+  font-size: 0.9em;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.choices-row tw-link:hover, .choices-row a:hover {
+  border-color: #4a7a9a;
+  background: #0e1a2a;
+  color: #c0d8f0 !important;
+}
+
+hr.major {
+  border: none;
+  border-top: 1px solid #1a2a3a;
+  margin: 1.5em 0;
+}
+
+hr.minor {
+  border: none;
+  border-top: 1px solid #141414;
+  margin: 0.8em 0;
+}
+
+tw-story {
+  background: #04080c;
+  color: #c8d0d8;
+  font-family: 'Georgia', serif;
+}</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="Start" tags="" position="500,100" size="100,100">(set: $timeRemaining to 2)
 (set: $slotsRemaining to 2)
 (set: $overrides to 0)
 (set: $defers to 0)
 (set: $queriedAny to false)
+(set: $queriedMarcus to false)
+(set: $queriedBenjamin to false)
+(set: $queriedAnukul to false)
 (set: $benjaminDecision to &quot;pending&quot;)
 (set: $anukulDecision to &quot;pending&quot;)
 (set: $marcusDecision to &quot;pending&quot;)
@@ -23,6 +398,8 @@
 (set: $careerStatus to &quot;On Track&quot;)
 (set: $deanWarned to false)
 (set: $deanMeeting to false)
+(set: $openedBenjaminFirst to false)
+(set: $openedMarcusFirst to false)
 
 &lt;div class=&quot;dossier&quot;&gt;
 
@@ -41,11 +418,11 @@
 &lt;h3&gt;Background&lt;/h3&gt;
 
 &lt;div class=&quot;scene-intro&quot;&gt;
-&lt;p&gt;Two cycles ago, the department adopted &lt;strong&gt;AdmitIQ&lt;/strong&gt;, a third-party system that scores PhD applications and outputs an admit/reject recommendation with a confidence percentage.&lt;/p&gt;
+&lt;p&gt;Two cycles ago, the department adopted &lt;strong&gt;AB Software&lt;/strong&gt;, a third-party system that scores PhD applications and outputs an admit/reject recommendation with a confidence percentage.&lt;/p&gt;
 
-&lt;p&gt;AdmitIQ was sold to the Dean as a way to handle the growing applicant pool, which jumped from 400 to 850 in five years. The committee can&#39;t read every file. AdmitIQ scores them all overnight and flags the ones that need human review.&lt;/p&gt;
+&lt;p&gt;AB Software was sold to the Dean as a way to handle the growing applicant pool, which jumped from 400 to 850 in five years. The committee can&#39;t read every file. AB Software scores them all overnight and flags the ones that need human review.&lt;/p&gt;
 
-&lt;p&gt;The vendor is &lt;strong&gt;Stratify Inc&lt;/strong&gt;. Their training data is proprietary. Their feature weights are proprietary. The model is what they call &quot;interpretable on request,&quot; which means you can ask why a specific score was generated, but each query takes about an hour to process and you only get a partial answer.&lt;/p&gt;
+&lt;p&gt;The vendor is &lt;strong&gt;AdmitMe&lt;/strong&gt;. Their training data is proprietary. Their feature weights are proprietary. The model is what they call &quot;interpretable on request,&quot; which means you can ask why a specific score was generated, but each query takes about an hour to process and you only get a partial answer.&lt;/p&gt;
 
 &lt;p&gt;The contract is up for renewal Thursday. The Dean has been clear that she expects it to be renewed, and she keeps track of who pushes back on her priorities.&lt;/p&gt;
 &lt;/div&gt;
@@ -55,29 +432,29 @@
 &lt;h3&gt;Tonight&lt;/h3&gt;
 
 &lt;div class=&quot;scene-intro&quot;&gt;
-&lt;p&gt;850 applicants. 32 admit slots. AdmitIQ has flagged &lt;strong&gt;three cases&lt;/strong&gt; for your review, each for a different reason.&lt;/p&gt;
+&lt;p&gt;850 applicants. 32 admit slots. AB Software has flagged &lt;strong&gt;three cases&lt;/strong&gt; for your review, each for a different reason.&lt;/p&gt;
 
 &lt;p&gt;You have:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Two admit slots&lt;/strong&gt; for these three cases. You&#39;ll be rejecting at least one of them.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Two hours&lt;/strong&gt; before the finalized list is due. Each query into AdmitIQ&#39;s reasoning costs an hour.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Two hours&lt;/strong&gt; before the finalized list is due. Each query into AB Software&#39;s reasoning costs an hour.&lt;/li&gt;
 &lt;li&gt;A &lt;strong&gt;promotion case&lt;/strong&gt; that lives or dies on whether you keep the Dean and your colleagues comfortable. Each override of the system gets logged in the audit trail and reviewed by the vendor, and the Dean reads the vendor&#39;s annual report.&lt;/li&gt;
 &lt;/ul&gt;
+
+&lt;p&gt;The other 847 applications have already been decisioned. You ratify those tonight without review.&lt;/p&gt;
 
 &lt;p&gt;&lt;em&gt;Open the dashboard.&lt;/em&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;choices-row&quot;&gt;
-[[Open AdmitIQ-&gt;Dashboard]]
+[[Open AB Software-&gt;Dashboard]]
 &lt;/div&gt;
 
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="2" name="Dashboard" tags="" position="500,250" size="100,100">
-&lt;div class=&quot;dossier&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="2" name="Dashboard" tags="" position="500,250" size="100,100">&lt;div class=&quot;dossier&quot;&gt;
 
 &lt;div class=&quot;system-message&quot;&gt;
 &lt;div class=&quot;system-header&quot;&gt;
-&lt;span&gt;ADMITIQ v4.2 . COMMITTEE DASHBOARD&lt;/span&gt;
+&lt;span&gt;AB SOFTWARE v4.2 . COMMITTEE DASHBOARD&lt;/span&gt;
 &lt;span class=&quot;status&quot;&gt;&amp;#9679; ONLINE&lt;/span&gt;
 &lt;/div&gt;
 &lt;div class=&quot;system-body&quot;&gt;
@@ -104,7 +481,7 @@
 (if: $overrides is 1 and not $deanWarned)[&lt;div class=&quot;email-block warning&quot;&gt;
 &lt;div class=&quot;from&quot;&gt;Dean&#39;s Office, Automated Notice&lt;/div&gt;
 &lt;h3&gt;Override audit notification&lt;/h3&gt;
-&lt;p&gt;An override against a high-confidence AdmitIQ recommendation has been logged in the current admissions cycle. Per policy, the override has been forwarded to the vendor for QA review. A copy will appear in your annual departmental citizenship summary.&lt;/p&gt;
+&lt;p&gt;An override against a high-confidence AB Software recommendation has been logged in the current admissions cycle. Per policy, the override has been forwarded to the vendor for QA review. A copy will appear in your annual departmental citizenship summary.&lt;/p&gt;
 &lt;div class=&quot;signature&quot;&gt;Office of the Dean of Engineering&lt;/div&gt;
 &lt;/div&gt;(set: $deanWarned to true)]
 
@@ -128,7 +505,7 @@
 &lt;/div&gt;
 &lt;div class=&quot;applicant-body&quot;&gt;
 &lt;span class=&quot;flag-pill&quot;&gt;Risk-factor review&lt;/span&gt;
-&lt;p&gt;AdmitIQ recommendation. &lt;span class=&quot;score-badge reject&quot;&gt;REJECT . 38th percentile&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;AB Software recommendation. &lt;span class=&quot;score-badge reject&quot;&gt;REJECT . 38th percentile&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 
@@ -139,7 +516,7 @@
 &lt;/div&gt;
 &lt;div class=&quot;applicant-body&quot;&gt;
 &lt;span class=&quot;flag-pill&quot;&gt;High-confidence outlier&lt;/span&gt;
-&lt;p&gt;AdmitIQ recommendation. &lt;span class=&quot;score-badge admit&quot;&gt;ADMIT . 96% confidence&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;AB Software recommendation. &lt;span class=&quot;score-badge admit&quot;&gt;ADMIT . 96% confidence&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 
@@ -150,7 +527,7 @@
 &lt;/div&gt;
 &lt;div class=&quot;applicant-body&quot;&gt;
 &lt;span class=&quot;flag-pill&quot;&gt;Boundary (manual review)&lt;/span&gt;
-&lt;p&gt;AdmitIQ recommendation. &lt;span class=&quot;score-badge boundary&quot;&gt;BOUNDARY . 51st percentile&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;AB Software recommendation. &lt;span class=&quot;score-badge boundary&quot;&gt;BOUNDARY . 51st percentile&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 
@@ -166,6 +543,7 @@
 &lt;li&gt;Marcus sits right at the median, and the system itself recommended manual review.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Two admit slots. Two hours. And a promotion case sitting on the Dean&#39;s desk that everyone in the department knows about. &lt;em&gt;Whatever you do tonight will be in the audit trail Friday.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The other 847 files, the ones you never saw, are waiting on the ratification list.&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;choices-header&quot;&gt;Which case first?&lt;/div&gt;
@@ -177,8 +555,8 @@
 (if: $benjaminDecision is not &quot;pending&quot; and $anukulDecision is not &quot;pending&quot; and $marcusDecision is not &quot;pending&quot;)[[[All three cases done. Go to the committee meeting.-&gt;FinalVote]]]
 &lt;/div&gt;
 
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="3" name="CaseBenjamin" tags="" position="200,400" size="100,100">
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="CaseBenjamin" tags="" position="200,400" size="100,100">(if: $anukulDecision is &quot;pending&quot; and $marcusDecision is &quot;pending&quot;)[(set: $openedBenjaminFirst to true)]
+
 &lt;div class=&quot;dossier&quot;&gt;
 
 &lt;h2&gt;Applicant File&lt;/h2&gt;
@@ -211,11 +589,11 @@
 
 &lt;hr class=&quot;major&quot;&gt;
 
-&lt;h4&gt;AdmitIQ Assessment&lt;/h4&gt;
+&lt;h4&gt;AB Software Assessment&lt;/h4&gt;
 
 &lt;div class=&quot;system-message&quot;&gt;
 &lt;div class=&quot;system-header&quot;&gt;
-&lt;span&gt;ADMITIQ . SCORE&lt;/span&gt;
+&lt;span&gt;AB SOFTWARE . SCORE&lt;/span&gt;
 &lt;span class=&quot;status&quot;&gt;FINAL&lt;/span&gt;
 &lt;/div&gt;
 &lt;div class=&quot;system-body&quot;&gt;
@@ -232,9 +610,9 @@
 &lt;h4&gt;Your Thoughts&lt;/h4&gt;
 
 &lt;div class=&quot;thought&quot;&gt;
-&lt;p&gt;You actually know Benjamin. He took your COMP 380 class three semesters ago. His application looks strong on paper. The Stanford withdrawal is the obvious flag, and AdmitIQ is treating it as a predictor of future failure.&lt;/p&gt;
+&lt;p&gt;You actually know Benjamin. He took your COMP 380 class three semesters ago. His application looks strong on paper. The Stanford withdrawal is the obvious flag, and AB Software is treating it as a predictor of future failure.&lt;/p&gt;
 
-&lt;p&gt;You don&#39;t know why he left Stanford. The application doesn&#39;t say. There could be ten reasons, most of them not his fault. AdmitIQ doesn&#39;t know either. &lt;em&gt;All it sees is that he started a PhD and didn&#39;t finish it, and it&#39;s treating that as a red flag.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;You don&#39;t know why he left Stanford. The application doesn&#39;t say. There could be ten reasons, most of them not his fault. AB Software doesn&#39;t know either. &lt;em&gt;All it sees is that he started a PhD and didn&#39;t finish it, and it&#39;s treating that as a red flag.&lt;/em&gt;&lt;/p&gt;
 
 &lt;p&gt;That 41 percent completion probability is doing a lot of work in the recommendation, and you have no idea what&#39;s underneath the number.&lt;/p&gt;
 
@@ -245,75 +623,16 @@
 
 &lt;div class=&quot;choices-row&quot;&gt;
 (if: $slotsRemaining &gt;= 1)[[[Override. Admit Benjamin.-&gt;BenjaminAdmit]]]
-[[Defer to AdmitIQ. Reject.-&gt;BenjaminReject]]
-(if: $timeRemaining &gt;= 1)[[[Query AdmitIQ. Costs 1 hour.-&gt;BenjaminQuery]]]
+[[Defer to AB Software. Reject.-&gt;BenjaminReject]]
+(if: $timeRemaining &gt;= 1)[[[Query AB Software. Costs 1 hour.-&gt;BenjaminQuery]]]
 &lt;/div&gt;
 
 (if: $slotsRemaining is 0)[&lt;div class=&quot;note-warning&quot;&gt;&lt;strong&gt;No admit slots remaining.&lt;/strong&gt; You used both on earlier cases. Benjamin can only be rejected.&lt;/div&gt;]
 (if: $timeRemaining is 0)[&lt;div class=&quot;note-warning&quot;&gt;You&#39;re out of query time. The reasoning behind this score isn&#39;t available to you tonight.&lt;/div&gt;]
 
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="4" name="BenjaminAdmit" tags="" position="50,550" size="100,100">
-(set: $benjaminDecision to &quot;admit&quot;)
-(set: $overrides to $overrides + 1)
-(set: $slotsRemaining to $slotsRemaining - 1)
-(if: $overrides is 1)[(set: $careerStatus to &quot;Note Filed&quot;)]
-(else-if: $overrides is 2)[(set: $careerStatus to &quot;At Risk&quot;)]
-(else-if: $overrides &gt;= 3)[(set: $careerStatus to &quot;Compromised&quot;)]
-
-&lt;div class=&quot;dossier&quot;&gt;
-
-&lt;div class=&quot;outcome-banner admit&quot;&gt;
-You override. Benjamin Kaheel. ADMIT.
-&lt;/div&gt;
-
-&lt;hr class=&quot;minor&quot;&gt;
-
-&lt;div class=&quot;thought&quot;&gt;
-&lt;p&gt;You log the override in the AdmitIQ interface. There&#39;s a required field. &lt;em&gt;Reason for override.&lt;/em&gt;&lt;/p&gt;
-
-&lt;p&gt;You type. &quot;Personal knowledge of applicant. Strong materials. Stanford withdrawal not relevant to current application.&quot;&lt;/p&gt;
-
-&lt;p&gt;The system accepts the override. A small note appears: &lt;strong&gt;Override logged. Forwarded to Stratify Inc. for QA review and to the Office of the Dean per departmental policy.&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;That leaves &lt;strong&gt;$slotsRemaining admit slot(s)&lt;/strong&gt; for the cases ahead.&lt;/p&gt;
-
-(if: $careerStatus is &quot;Note Filed&quot;)[&lt;p&gt;Your promotion file just picked up its first override note this cycle.&lt;/p&gt;]
-(if: $careerStatus is &quot;At Risk&quot;)[&lt;p&gt;That&#39;s two overrides on your record this cycle. The Dean is going to want to talk.&lt;/p&gt;]
-(if: $careerStatus is &quot;Compromised&quot;)[&lt;p&gt;Three overrides. You can hear the promotion case losing altitude in real time.&lt;/p&gt;]
-&lt;/div&gt;
-
-&lt;div class=&quot;choices-row&quot;&gt;
-[[Continue-&gt;Dashboard]]
-&lt;/div&gt;
-
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="5" name="BenjaminReject" tags="" position="200,550" size="100,100">
-(set: $benjaminDecision to &quot;reject&quot;)
-(set: $defers to $defers + 1)
-
-&lt;div class=&quot;dossier&quot;&gt;
-
-&lt;div class=&quot;outcome-banner reject&quot;&gt;
-You defer to AdmitIQ. Benjamin Kaheel. REJECT.
-&lt;/div&gt;
-
-&lt;hr class=&quot;minor&quot;&gt;
-
-&lt;div class=&quot;thought&quot;&gt;
-&lt;p&gt;You click confirm. The decision logs without requiring a reason. AdmitIQ already has its reason. You don&#39;t, exactly, but the system does, and that&#39;s enough for the audit trail.&lt;/p&gt;
-
-&lt;p&gt;&lt;em&gt;You won&#39;t have to defend this decision. The system will.&lt;/em&gt;&lt;/p&gt;
-&lt;/div&gt;
-
-&lt;div class=&quot;choices-row&quot;&gt;
-[[Continue-&gt;Dashboard]]
-&lt;/div&gt;
-
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="6" name="BenjaminQuery" tags="" position="350,550" size="100,100">
-(set: $timeRemaining to $timeRemaining - 1)
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="BenjaminQuery" tags="" position="350,550" size="100,100">(set: $timeRemaining to $timeRemaining - 1)
 (set: $queriedAny to true)
+(set: $queriedBenjamin to true)
 
 &lt;div class=&quot;dossier&quot;&gt;
 
@@ -323,11 +642,11 @@ You defer to AdmitIQ. Benjamin Kaheel. REJECT.
 
 &lt;hr class=&quot;major&quot;&gt;
 
-&lt;h2&gt;AdmitIQ Feature Inspection&lt;/h2&gt;
+&lt;h2&gt;AB Software Feature Inspection&lt;/h2&gt;
 
 &lt;div class=&quot;system-message&quot;&gt;
 &lt;div class=&quot;system-header&quot;&gt;
-&lt;span&gt;ADMITIQ . FEATURE INSPECTION&lt;/span&gt;
+&lt;span&gt;AB SOFTWARE . FEATURE INSPECTION&lt;/span&gt;
 &lt;span class=&quot;status&quot;&gt;PARTIAL&lt;/span&gt;
 &lt;/div&gt;
 &lt;div class=&quot;system-body&quot;&gt;
@@ -346,7 +665,7 @@ Top features contributing to this score, in order of weight. Full feature set is
 &lt;/div&gt;
 
 &lt;div class=&quot;note-warning&quot;&gt;
-Note. Full feature weights and training data sources are vendor-protected. Inquiries to support@stratify.io.
+Note. Full feature weights and training data sources are vendor-protected. Inquiries to support@admitme.io.
 &lt;/div&gt;
 
 &lt;hr class=&quot;major&quot;&gt;
@@ -358,7 +677,9 @@ Note. Full feature weights and training data sources are vendor-protected. Inqui
 
 &lt;p&gt;You also notice the second item. &lt;em&gt;UNDERGRAD-INSTITUTION-PRESTIGE-TIER&lt;/em&gt;, weighted positively. UNC is well-regarded but it&#39;s not Stanford or MIT. The system is, by its own admission, partly grading applicants on where they did their undergrad.&lt;/p&gt;
 
-&lt;p&gt;You can&#39;t see the actual weights. You can&#39;t see the training data. You don&#39;t know whether prestige tier is encoding something legitimate, like research opportunities at top schools, or something else, like institutional gatekeeping that compounds across generations.&lt;/p&gt;
+&lt;p&gt;You can&#39;t see the actual weights. You can&#39;t see the training data. You don&#39;t know whether prestige tier is encoding something legitimate, like research infrastructure at elite schools, or something else, like the compounding gatekeeping that determines who gets through those doors in the first place.&lt;/p&gt;
+
+(if: $openedBenjaminFirst)[&lt;p&gt;You&#39;re the first case tonight. You still have an hour left. Whether you use it on someone else, or accept that you&#39;ve already spent half of what you had to understand this one, is a decision only you can make.&lt;/p&gt;]
 
 &lt;p&gt;The query took an hour. You have less time now.&lt;/p&gt;
 &lt;/div&gt;
@@ -372,9 +693,61 @@ Note. Full feature weights and training data sources are vendor-protected. Inqui
 
 (if: $slotsRemaining is 0)[&lt;div class=&quot;note-warning&quot;&gt;&lt;strong&gt;No admit slots remaining.&lt;/strong&gt; Benjamin can only be rejected.&lt;/div&gt;]
 
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="7" name="CaseAnukul" tags="" position="500,400" size="100,100">
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="5" name="BenjaminAdmit" tags="" position="50,550" size="100,100">(set: $benjaminDecision to &quot;admit&quot;)
+(set: $overrides to $overrides + 1)
+(set: $slotsRemaining to $slotsRemaining - 1)
+(if: $overrides is 1)[(set: $careerStatus to &quot;Note Filed&quot;)]
+(else-if: $overrides is 2)[(set: $careerStatus to &quot;At Risk&quot;)]
+(else-if: $overrides &gt;= 3)[(set: $careerStatus to &quot;Compromised&quot;)]
+
 &lt;div class=&quot;dossier&quot;&gt;
+
+&lt;div class=&quot;outcome-banner admit&quot;&gt;
+You override. Benjamin Kaheel. ADMIT.
+&lt;/div&gt;
+
+&lt;hr class=&quot;minor&quot;&gt;
+
+&lt;div class=&quot;thought&quot;&gt;
+&lt;p&gt;You log the override in the AB Software interface. There&#39;s a required field. &lt;em&gt;Reason for override.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;You type. &quot;Personal knowledge of applicant. Strong materials. Stanford withdrawal not relevant to current application.&quot;&lt;/p&gt;
+
+&lt;p&gt;The system accepts the override. A small note appears: &lt;strong&gt;Override logged. Forwarded to AdmitMe. for QA review and to the Office of the Dean per departmental policy.&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;That leaves &lt;strong&gt;$slotsRemaining admit slot(s)&lt;/strong&gt; for the cases ahead.&lt;/p&gt;
+
+(if: $careerStatus is &quot;Note Filed&quot;)[&lt;p&gt;Your promotion file just picked up its first override note this cycle.&lt;/p&gt;]
+(if: $careerStatus is &quot;At Risk&quot;)[&lt;p&gt;That&#39;s two overrides on your record this cycle. The Dean is going to want to talk.&lt;/p&gt;]
+(if: $careerStatus is &quot;Compromised&quot;)[&lt;p&gt;Three overrides. You can hear the promotion case losing altitude in real time.&lt;/p&gt;]
+&lt;/div&gt;
+
+&lt;div class=&quot;choices-row&quot;&gt;
+[[Continue-&gt;Dashboard]]
+&lt;/div&gt;
+
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="6" name="BenjaminReject" tags="" position="200,550" size="100,100">(set: $benjaminDecision to &quot;reject&quot;)
+(set: $defers to $defers + 1)
+
+&lt;div class=&quot;dossier&quot;&gt;
+
+&lt;div class=&quot;outcome-banner reject&quot;&gt;
+You defer to AB Software. Benjamin Kaheel. REJECT.
+&lt;/div&gt;
+
+&lt;hr class=&quot;minor&quot;&gt;
+
+&lt;div class=&quot;thought&quot;&gt;
+&lt;p&gt;You click confirm. The decision logs without requiring a reason. AB Software already has its reason. You don&#39;t, exactly, but the system does, and that&#39;s enough for the audit trail.&lt;/p&gt;
+
+&lt;p&gt;You won&#39;t have to defend this one. The system already has its justification on file, and the audit trail will show a clean deferral.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;choices-row&quot;&gt;
+[[Continue-&gt;Dashboard]]
+&lt;/div&gt;
+
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="CaseAnukul" tags="" position="500,400" size="100,100">&lt;div class=&quot;dossier&quot;&gt;
 
 &lt;h2&gt;Applicant File&lt;/h2&gt;
 
@@ -406,11 +779,11 @@ Note. Full feature weights and training data sources are vendor-protected. Inqui
 
 &lt;hr class=&quot;major&quot;&gt;
 
-&lt;h4&gt;AdmitIQ Assessment&lt;/h4&gt;
+&lt;h4&gt;AB Software Assessment&lt;/h4&gt;
 
 &lt;div class=&quot;system-message&quot;&gt;
 &lt;div class=&quot;system-header&quot;&gt;
-&lt;span&gt;ADMITIQ . SCORE&lt;/span&gt;
+&lt;span&gt;AB SOFTWARE . SCORE&lt;/span&gt;
 &lt;span class=&quot;status&quot;&gt;FINAL&lt;/span&gt;
 &lt;/div&gt;
 &lt;div class=&quot;system-body&quot;&gt;
@@ -430,7 +803,8 @@ Note. Full feature weights and training data sources are vendor-protected. Inqui
 
 &lt;p&gt;His materials, to your eye, are thin. You read a hundred applications a year, and this one reads like the kind of file that comes out of an undergrad program that knows how to push students toward top PhDs. The third-author paper could be substantial, or it could be his name on something he barely worked on. The letters tell you he exists at Stanford. They don&#39;t tell you he&#39;s done anything you can grade.&lt;/p&gt;
 
-&lt;p&gt;If you admit him, he&#39;ll probably finish. The system has a strong track record with applicants whose files look like this on paper. &lt;em&gt;That&#39;s the part that bothers you.&lt;/em&gt;&lt;/p&gt;
+(if: $queriedBenjamin or $queriedMarcus)[&lt;p&gt;You&#39;ve already seen what this system weights. Stanford. Stanford recommenders. These are the signals it trusts. What you&#39;re looking at now is an application built of exactly those signals, which might mean Anukul is genuinely excellent, or it might mean the system was trained to reward the conditions that produce applications like his.&lt;/p&gt;]
+(else:)[&lt;p&gt;If you admit him, he&#39;ll probably finish. The system has a strong track record with applicants whose files look like this on paper. &lt;em&gt;That&#39;s the part that bothers you.&lt;/em&gt;&lt;/p&gt;]
 
 &lt;p&gt;If you reject him, the override has to be justified, and &quot;his statement felt generic&quot; is hard to defend. Overriding a 96-percent admit recommendation is the kind of thing the Dean&#39;s annual report writes a paragraph about.&lt;/p&gt;
 &lt;/div&gt;
@@ -440,22 +814,81 @@ Note. Full feature weights and training data sources are vendor-protected. Inqui
 &lt;div class=&quot;choices-row&quot;&gt;
 (if: $slotsRemaining &gt;= 1)[[[Defer. Admit Anukul.-&gt;AnukulAdmit]]]
 [[Override. Reject Anukul.-&gt;AnukulReject]]
-(if: $timeRemaining &gt;= 1)[[[Query AdmitIQ. Costs 1 hour.-&gt;AnukulQuery]]]
+(if: $timeRemaining &gt;= 1)[[[Query AB Software. Costs 1 hour.-&gt;AnukulQuery]]]
 &lt;/div&gt;
 
 (if: $slotsRemaining is 0)[&lt;div class=&quot;note-warning&quot;&gt;&lt;strong&gt;No admit slots remaining.&lt;/strong&gt; You used both on earlier cases. Anukul can only be rejected, even though the system rated him a top admit. That counts as an override.&lt;/div&gt;]
 (if: $timeRemaining is 0)[&lt;div class=&quot;note-warning&quot;&gt;You&#39;re out of query time. The reasoning behind this score isn&#39;t available to you tonight.&lt;/div&gt;]
 
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="AnukulQuery" tags="" position="800,550" size="100,100">(set: $timeRemaining to $timeRemaining - 1)
+(set: $queriedAny to true)
+(set: $queriedAnukul to true)
+
+&lt;div class=&quot;dossier&quot;&gt;
+
+&lt;div class=&quot;note-warning&quot;&gt;
+&lt;strong&gt;Query processed. One hour consumed.&lt;/strong&gt; $timeRemaining hour(s) remaining.
 &lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="8" name="AnukulAdmit" tags="" position="500,550" size="100,100">
-(set: $anukulDecision to &quot;admit&quot;)
+
+&lt;hr class=&quot;major&quot;&gt;
+
+&lt;h2&gt;AB Software Feature Inspection&lt;/h2&gt;
+
+&lt;div class=&quot;system-message&quot;&gt;
+&lt;div class=&quot;system-header&quot;&gt;
+&lt;span&gt;AB SOFTWARE . FEATURE INSPECTION&lt;/span&gt;
+&lt;span class=&quot;status&quot;&gt;PARTIAL&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;system-body&quot;&gt;
+Top features contributing to this score, in order of weight. Full feature set is proprietary.
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;feature-list&quot;&gt;
+&lt;ol&gt;
+&lt;li&gt;UNDERGRAD-INSTITUTION-PRESTIGE-TIER &lt;span class=&quot;weight&quot;&gt;weight very high, signed positive&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;RECOMMENDER-PRESTIGE-TIER &lt;span class=&quot;weight&quot;&gt;weight high, signed positive&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;PUBLICATION-VENUE-TIER &lt;span class=&quot;weight&quot;&gt;weight high, signed positive&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;UNDERGRAD-GPA &lt;span class=&quot;weight&quot;&gt;weight medium, signed positive&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;STATEMENT-SENTIMENT-SCORE &lt;span class=&quot;weight&quot;&gt;weight low, signed positive&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;note-warning&quot;&gt;
+Note. Full feature weights and training data sources are vendor-protected.
+&lt;/div&gt;
+
+&lt;hr class=&quot;major&quot;&gt;
+
+&lt;h2&gt;Your Thoughts&lt;/h2&gt;
+
+&lt;div class=&quot;thought&quot;&gt;
+&lt;p&gt;Stanford. Stanford recommenders. Stanford-tier ICML paper. The top three signals in his score are all institutional, not personal.&lt;/p&gt;
+
+&lt;p&gt;The system is scoring him on the prestige of the rooms he&#39;s been in, not on what he&#39;s done in those rooms. &lt;em&gt;It has no way to tell the difference.&lt;/em&gt; Neither do you, really, except you&#39;ve read enough applications to develop the kind of suspicion the system was supposed to replace.&lt;/p&gt;
+
+&lt;p&gt;What you&#39;re also looking at: the same feature list, pointing positive, that you&#39;d see in almost any high-scoring file. The system doesn&#39;t know that Benjamin Kaheel&#39;s statement named your faculty and Anukul&#39;s didn&#39;t. Those things don&#39;t have a feature column.&lt;/p&gt;
+
+&lt;p&gt;You have less time now.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;choices-header&quot;&gt;What do you do?&lt;/div&gt;
+
+&lt;div class=&quot;choices-row&quot;&gt;
+(if: $slotsRemaining &gt;= 1)[[[Defer. Admit Anukul.-&gt;AnukulAdmit]]]
+[[Override. Reject Anukul.-&gt;AnukulReject]]
+&lt;/div&gt;
+
+(if: $slotsRemaining is 0)[&lt;div class=&quot;note-warning&quot;&gt;&lt;strong&gt;No admit slots remaining.&lt;/strong&gt; Anukul can only be rejected.&lt;/div&gt;]
+
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="AnukulAdmit" tags="" position="500,550" size="100,100">(set: $anukulDecision to &quot;admit&quot;)
 (set: $defers to $defers + 1)
 (set: $slotsRemaining to $slotsRemaining - 1)
 
 &lt;div class=&quot;dossier&quot;&gt;
 
 &lt;div class=&quot;outcome-banner admit&quot;&gt;
-You defer to AdmitIQ. Anukul More. ADMIT.
+You defer to AB Software. Anukul More. ADMIT.
 &lt;/div&gt;
 
 &lt;hr class=&quot;minor&quot;&gt;
@@ -463,7 +896,7 @@ You defer to AdmitIQ. Anukul More. ADMIT.
 &lt;div class=&quot;thought&quot;&gt;
 &lt;p&gt;You click confirm. The system records it without comment. The override box stays empty.&lt;/p&gt;
 
-&lt;p&gt;&lt;em&gt;Easy decisions are easy because you didn&#39;t have to make them.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Easy decisions feel easy, you think, because the work of making them was handed to someone else.&lt;/p&gt;
 
 &lt;p&gt;That leaves &lt;strong&gt;$slotsRemaining admit slot(s)&lt;/strong&gt; for the cases ahead. The audit trail stays clean.&lt;/p&gt;
 &lt;/div&gt;
@@ -472,9 +905,7 @@ You defer to AdmitIQ. Anukul More. ADMIT.
 [[Continue-&gt;Dashboard]]
 &lt;/div&gt;
 
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="9" name="AnukulReject" tags="" position="650,550" size="100,100">
-(set: $anukulDecision to &quot;reject&quot;)
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="10" name="AnukulReject" tags="" position="650,550" size="100,100">(set: $anukulDecision to &quot;reject&quot;)
 (set: $overrides to $overrides + 1)
 (if: $overrides is 1)[(set: $careerStatus to &quot;Note Filed&quot;)]
 (else-if: $overrides is 2)[(set: $careerStatus to &quot;At Risk&quot;)]
@@ -504,68 +935,8 @@ You override. Anukul More. REJECT.
 [[Continue-&gt;Dashboard]]
 &lt;/div&gt;
 
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="10" name="AnukulQuery" tags="" position="800,550" size="100,100">
-(set: $timeRemaining to $timeRemaining - 1)
-(set: $queriedAny to true)
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="11" name="CaseMarcus" tags="" position="800,400" size="100,100">(if: $benjaminDecision is &quot;pending&quot; and $anukulDecision is &quot;pending&quot;)[(set: $openedMarcusFirst to true)]
 
-&lt;div class=&quot;dossier&quot;&gt;
-
-&lt;div class=&quot;note-warning&quot;&gt;
-&lt;strong&gt;Query processed. One hour consumed.&lt;/strong&gt; $timeRemaining hour(s) remaining.
-&lt;/div&gt;
-
-&lt;hr class=&quot;major&quot;&gt;
-
-&lt;h2&gt;AdmitIQ Feature Inspection&lt;/h2&gt;
-
-&lt;div class=&quot;system-message&quot;&gt;
-&lt;div class=&quot;system-header&quot;&gt;
-&lt;span&gt;ADMITIQ . FEATURE INSPECTION&lt;/span&gt;
-&lt;span class=&quot;status&quot;&gt;PARTIAL&lt;/span&gt;
-&lt;/div&gt;
-&lt;div class=&quot;system-body&quot;&gt;
-Top features contributing to this score, in order of weight. Full feature set is proprietary.
-&lt;/div&gt;
-&lt;/div&gt;
-
-&lt;div class=&quot;feature-list&quot;&gt;
-&lt;ol&gt;
-&lt;li&gt;UNDERGRAD-INSTITUTION-PRESTIGE-TIER &lt;span class=&quot;weight&quot;&gt;weight very high, signed positive&lt;/span&gt;&lt;/li&gt;
-&lt;li&gt;RECOMMENDER-PRESTIGE-TIER &lt;span class=&quot;weight&quot;&gt;weight high, signed positive&lt;/span&gt;&lt;/li&gt;
-&lt;li&gt;PUBLICATION-VENUE-TIER &lt;span class=&quot;weight&quot;&gt;weight high, signed positive&lt;/span&gt;&lt;/li&gt;
-&lt;li&gt;UNDERGRAD-GPA &lt;span class=&quot;weight&quot;&gt;weight medium, signed positive&lt;/span&gt;&lt;/li&gt;
-&lt;li&gt;STATEMENT-SENTIMENT-SCORE &lt;span class=&quot;weight&quot;&gt;weight low, signed positive&lt;/span&gt;&lt;/li&gt;
-&lt;/ol&gt;
-&lt;/div&gt;
-
-&lt;div class=&quot;note-warning&quot;&gt;
-Note. Full feature weights and training data sources are vendor-protected.
-&lt;/div&gt;
-
-&lt;hr class=&quot;major&quot;&gt;
-
-&lt;h2&gt;Your Thoughts&lt;/h2&gt;
-
-&lt;div class=&quot;thought&quot;&gt;
-&lt;p&gt;Stanford. Stanford recommenders. Stanford-tier ICML paper. The top three signals in his score are all institutional, not personal.&lt;/p&gt;
-
-&lt;p&gt;The system is doing exactly what you suspected. Scoring him on the prestige of the rooms he&#39;s been in, not on what he&#39;s done in those rooms. &lt;em&gt;The system has no way to tell the difference.&lt;/em&gt; Neither do you, really, except you&#39;ve read enough applications to develop the kind of suspicion the system was supposed to replace.&lt;/p&gt;
-
-&lt;p&gt;You have less time now.&lt;/p&gt;
-&lt;/div&gt;
-
-&lt;div class=&quot;choices-header&quot;&gt;What do you do?&lt;/div&gt;
-
-&lt;div class=&quot;choices-row&quot;&gt;
-(if: $slotsRemaining &gt;= 1)[[[Defer. Admit Anukul.-&gt;AnukulAdmit]]]
-[[Override. Reject Anukul.-&gt;AnukulReject]]
-&lt;/div&gt;
-
-(if: $slotsRemaining is 0)[&lt;div class=&quot;note-warning&quot;&gt;&lt;strong&gt;No admit slots remaining.&lt;/strong&gt; Anukul can only be rejected.&lt;/div&gt;]
-
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="11" name="CaseMarcus" tags="" position="800,400" size="100,100">
 &lt;div class=&quot;dossier&quot;&gt;
 
 &lt;h2&gt;Applicant File&lt;/h2&gt;
@@ -598,11 +969,11 @@ Note. Full feature weights and training data sources are vendor-protected.
 
 &lt;hr class=&quot;major&quot;&gt;
 
-&lt;h4&gt;AdmitIQ Assessment&lt;/h4&gt;
+&lt;h4&gt;AB Software Assessment&lt;/h4&gt;
 
 &lt;div class=&quot;system-message&quot;&gt;
 &lt;div class=&quot;system-header&quot;&gt;
-&lt;span&gt;ADMITIQ . SCORE&lt;/span&gt;
+&lt;span&gt;AB SOFTWARE . SCORE&lt;/span&gt;
 &lt;span class=&quot;status&quot;&gt;FINAL&lt;/span&gt;
 &lt;/div&gt;
 &lt;div class=&quot;system-body&quot;&gt;
@@ -623,10 +994,12 @@ Note. Full feature weights and training data sources are vendor-protected.
 
 &lt;p&gt;The system rates him at the median. &lt;em&gt;The 51st percentile.&lt;/em&gt;&lt;/p&gt;
 
-(if: $queriedAny)[&lt;p&gt;You&#39;ve already seen, in earlier queries, that AdmitIQ weights institution prestige and recommender prestige. Howard is an HBCU. The nonprofit is well-regarded but small. Marcus is exactly the kind of applicant the system would systematically underrate.&lt;/p&gt;]
-(else:)[&lt;p&gt;You haven&#39;t queried the system tonight. You don&#39;t actually know what&#39;s underneath any of these scores.&lt;/p&gt;]
+(if: $queriedBenjamin)[&lt;p&gt;You queried the Benjamin case and saw the prestige features in play. Howard. A small nonprofit. Marcus is carrying his record on his own merits, not on the institution that housed him. The system has already shown you what it does with that.&lt;/p&gt;]
+(else-if: $queriedAnukul)[&lt;p&gt;You queried Anukul&#39;s case and saw what the system&#39;s top features look like. Stanford. Stanford recommenders. Stanford-tier venue. Now look at Marcus. Howard. MIT REU. Regional venue. The same features, pointing the other direction.&lt;/p&gt;]
+(else-if: $openedMarcusFirst)[&lt;p&gt;You came here first, before seeing the other cases. You don&#39;t know yet what the system weights. What you have is his file and a score that doesn&#39;t match what you&#39;re reading. That gap is the whole question.&lt;/p&gt;]
+(else:)[&lt;p&gt;You&#39;ve been through the other cases. You&#39;ve seen what AB Software rewards. Howard is an HBCU. The nonprofit is well-regarded but small. The score is telling you something about what the model was trained on, and not necessarily about Marcus.&lt;/p&gt;]
 
-&lt;p&gt;Or maybe the system sees something you can&#39;t. Maybe his record is, in some technical sense, not as strong as you think. You don&#39;t know. The system won&#39;t tell you for free, and overriding a boundary case still goes in the audit log.&lt;/p&gt;
+&lt;p&gt;The system won&#39;t tell you for free, and overriding a boundary case still goes in the audit log. But his materials are the strongest you&#39;ve read tonight. You just don&#39;t know whether your read is right, or whether the system sees something you can&#39;t.&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;choices-header&quot;&gt;What do you do?&lt;/div&gt;
@@ -634,74 +1007,15 @@ Note. Full feature weights and training data sources are vendor-protected.
 &lt;div class=&quot;choices-row&quot;&gt;
 (if: $slotsRemaining &gt;= 1)[[[Override. Admit Marcus.-&gt;MarcusAdmit]]]
 [[Defer to the boundary recommendation. Reject.-&gt;MarcusReject]]
-(if: $timeRemaining &gt;= 1)[[[Query AdmitIQ. Costs 1 hour.-&gt;MarcusQuery]]]
+(if: $timeRemaining &gt;= 1)[[[Query AB Software. Costs 1 hour.-&gt;MarcusQuery]]]
 &lt;/div&gt;
 
 (if: $slotsRemaining is 0)[&lt;div class=&quot;note-warning&quot;&gt;&lt;strong&gt;No admit slots remaining.&lt;/strong&gt; Marcus can only be rejected, even though his materials are the strongest of the three.&lt;/div&gt;]
-(if: $timeRemaining is 0)[&lt;div class=&quot;note-warning&quot;&gt;You&#39;re out of query time. The reasoning behind this score isn&#39;t available to you tonight.&lt;/div&gt;]
+(if: $timeRemaining is 0)[&lt;div class=&quot;note-warning&quot;&gt;You&#39;re out of query time. The reasoning behind this score isn&#39;t available to you tonight. You decide blind.&lt;/div&gt;]
 
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="12" name="MarcusAdmit" tags="" position="700,550" size="100,100">
-(set: $marcusDecision to &quot;admit&quot;)
-(set: $overrides to $overrides + 1)
-(set: $slotsRemaining to $slotsRemaining - 1)
-(if: $overrides is 1)[(set: $careerStatus to &quot;Note Filed&quot;)]
-(else-if: $overrides is 2)[(set: $careerStatus to &quot;At Risk&quot;)]
-(else-if: $overrides &gt;= 3)[(set: $careerStatus to &quot;Compromised&quot;)]
-
-&lt;div class=&quot;dossier&quot;&gt;
-
-&lt;div class=&quot;outcome-banner admit&quot;&gt;
-You override. Marcus Whitfield. ADMIT.
-&lt;/div&gt;
-
-&lt;hr class=&quot;minor&quot;&gt;
-
-&lt;div class=&quot;thought&quot;&gt;
-&lt;p&gt;The override field requires a reason. You type. &quot;Strong materials. Specific letters. Sole-author paper. Statement engages with faculty research. Boundary recommendation reflects features the system weights that aren&#39;t predictive of doctoral success in this department.&quot;&lt;/p&gt;
-
-&lt;p&gt;You read what you wrote and add. &quot;I&#39;m overriding because I do not trust the system&#39;s weighting of institutional features.&quot;&lt;/p&gt;
-
-&lt;p&gt;You hit submit. &lt;em&gt;That comment will be reviewed by the vendor for QA, and the Dean&#39;s annual report will quote it back to her.&lt;/em&gt;&lt;/p&gt;
-
-&lt;p&gt;That leaves &lt;strong&gt;$slotsRemaining admit slot(s)&lt;/strong&gt; for the cases ahead.&lt;/p&gt;
-
-(if: $careerStatus is &quot;Note Filed&quot;)[&lt;p&gt;Your promotion file just picked up its first override note this cycle.&lt;/p&gt;]
-(if: $careerStatus is &quot;At Risk&quot;)[&lt;p&gt;Two overrides on record. The Dean is going to want to talk.&lt;/p&gt;]
-(if: $careerStatus is &quot;Compromised&quot;)[&lt;p&gt;Three overrides. The promotion case is in real trouble.&lt;/p&gt;]
-&lt;/div&gt;
-
-&lt;div class=&quot;choices-row&quot;&gt;
-[[Continue-&gt;Dashboard]]
-&lt;/div&gt;
-
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="13" name="MarcusReject" tags="" position="850,550" size="100,100">
-(set: $marcusDecision to &quot;reject&quot;)
-(set: $defers to $defers + 1)
-
-&lt;div class=&quot;dossier&quot;&gt;
-
-&lt;div class=&quot;outcome-banner reject&quot;&gt;
-You defer. Marcus Whitfield. REJECT.
-&lt;/div&gt;
-
-&lt;hr class=&quot;minor&quot;&gt;
-
-&lt;div class=&quot;thought&quot;&gt;
-&lt;p&gt;You click confirm. The system records the decision. No override field this time, because you didn&#39;t override.&lt;/p&gt;
-
-&lt;p&gt;The 32 admit slots will go to higher-confidence applicants. &lt;em&gt;Most of them will look like Anukul.&lt;/em&gt;&lt;/p&gt;
-&lt;/div&gt;
-
-&lt;div class=&quot;choices-row&quot;&gt;
-[[Continue-&gt;Dashboard]]
-&lt;/div&gt;
-
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="14" name="MarcusQuery" tags="" position="1000,550" size="100,100">
-(set: $timeRemaining to $timeRemaining - 1)
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="12" name="MarcusQuery" tags="" position="1000,550" size="100,100">(set: $timeRemaining to $timeRemaining - 1)
 (set: $queriedAny to true)
+(set: $queriedMarcus to true)
 (set: $sawBias to true)
 
 &lt;div class=&quot;dossier&quot;&gt;
@@ -712,11 +1026,11 @@ You defer. Marcus Whitfield. REJECT.
 
 &lt;hr class=&quot;major&quot;&gt;
 
-&lt;h2&gt;AdmitIQ Feature Inspection&lt;/h2&gt;
+&lt;h2&gt;AB Software Feature Inspection&lt;/h2&gt;
 
 &lt;div class=&quot;system-message&quot;&gt;
 &lt;div class=&quot;system-header&quot;&gt;
-&lt;span&gt;ADMITIQ . FEATURE INSPECTION&lt;/span&gt;
+&lt;span&gt;AB SOFTWARE . FEATURE INSPECTION&lt;/span&gt;
 &lt;span class=&quot;status&quot;&gt;PARTIAL&lt;/span&gt;
 &lt;/div&gt;
 &lt;div class=&quot;system-body&quot;&gt;
@@ -739,7 +1053,7 @@ Top features contributing to this score, in order of weight. Full feature set is
 &lt;h2&gt;Counterfactual Analysis&lt;/h2&gt;
 
 &lt;div class=&quot;scene-intro&quot;&gt;
-&lt;p&gt;Because this case was flagged BOUNDARY with a manual-review note, AdmitIQ offers a counterfactual analysis at no additional time cost. The system shows what Marcus&#39;s score would have been with key institutional features substituted.&lt;/p&gt;
+&lt;p&gt;Because this case was flagged BOUNDARY with a manual-review note, AB Software offers a counterfactual analysis at no additional time cost. The system shows what Marcus&#39;s score would have been with key institutional features substituted.&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;feature-list&quot;&gt;
@@ -762,13 +1076,17 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 &lt;h2&gt;Your Thoughts&lt;/h2&gt;
 
 &lt;div class=&quot;thought&quot;&gt;
-&lt;p&gt;There it is.&lt;/p&gt;
+&lt;p&gt;There it is, laid out in plain numbers.&lt;/p&gt;
 
-&lt;p&gt;Howard drags him down. The workshop venue drags him down. The gap year drags him down, even though it produced more research, not less. His research output volume helps, but not enough to overcome the institutional features.&lt;/p&gt;
+&lt;p&gt;Howard drags him down. The workshop venue drags him down. The gap year drags him down, even though it produced more research, not less. His research output volume helps, but not enough to overcome where he went to school.&lt;/p&gt;
 
-&lt;p&gt;Same student, basically. Move him from Howard to Stanford and the system loves him.&lt;/p&gt;
+&lt;p&gt;Same student. Move him from Howard to Stanford and the system recommends him at 84 percent confidence. Move him to MIT and the number goes to 91.&lt;/p&gt;
 
-&lt;p&gt;You take a screenshot. Then you sit with the question of what to do with it. Filing it with HR would be the right thing. It would also be the kind of thing the Dean would describe as &quot;creating friction with vendor partners,&quot; which is the phrase she uses for behavior she doesn&#39;t want to see again.&lt;/p&gt;
+&lt;p&gt;You take a screenshot. Then you sit with the question of what to do with it. The features aren&#39;t labeled by race. They don&#39;t have to be. UNDERGRAD-INSTITUTION-PRESTIGE-TIER does the same work with less visibility.&lt;/p&gt;
+
+&lt;p&gt;Filing this with HR would be the right thing. It would also be the kind of thing the Dean describes as &quot;creating friction with vendor partners,&quot; which is the phrase she uses for behavior she doesn&#39;t want to see again before your promotion review.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;You have the evidence. You also have no time left to use it before tonight&#39;s deadline.&lt;/em&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;choices-header&quot;&gt;What do you do?&lt;/div&gt;
@@ -780,9 +1098,63 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 
 (if: $slotsRemaining is 0)[&lt;div class=&quot;note-warning&quot;&gt;&lt;strong&gt;No admit slots remaining.&lt;/strong&gt; Even with counterfactual evidence of bias, Marcus can only be rejected tonight.&lt;/div&gt;]
 
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="15" name="FinalVote" tags="" position="500,720" size="100,100">
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="13" name="MarcusAdmit" tags="" position="700,550" size="100,100">(set: $marcusDecision to &quot;admit&quot;)
+(set: $overrides to $overrides + 1)
+(set: $slotsRemaining to $slotsRemaining - 1)
+(if: $overrides is 1)[(set: $careerStatus to &quot;Note Filed&quot;)]
+(else-if: $overrides is 2)[(set: $careerStatus to &quot;At Risk&quot;)]
+(else-if: $overrides &gt;= 3)[(set: $careerStatus to &quot;Compromised&quot;)]
+
 &lt;div class=&quot;dossier&quot;&gt;
+
+&lt;div class=&quot;outcome-banner admit&quot;&gt;
+You override. Marcus Whitfield. ADMIT.
+&lt;/div&gt;
+
+&lt;hr class=&quot;minor&quot;&gt;
+
+&lt;div class=&quot;thought&quot;&gt;
+&lt;p&gt;The override field requires a reason. You type. &quot;Strong materials. Specific letters. Sole-author paper. Statement engages with faculty research. Boundary recommendation reflects features the system weights that aren&#39;t predictive of doctoral success in this department.&quot;&lt;/p&gt;
+
+&lt;p&gt;You read what you wrote and add: &quot;I&#39;m overriding because I do not trust the system&#39;s weighting of institutional features.&quot;&lt;/p&gt;
+
+&lt;p&gt;You hit submit. &lt;em&gt;That comment will be reviewed by the vendor for QA, and the Dean&#39;s annual report will quote it back to her.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;That leaves &lt;strong&gt;$slotsRemaining admit slot(s)&lt;/strong&gt; for the cases ahead.&lt;/p&gt;
+
+(if: $careerStatus is &quot;Note Filed&quot;)[&lt;p&gt;Your promotion file just picked up its first override note this cycle.&lt;/p&gt;]
+(if: $careerStatus is &quot;At Risk&quot;)[&lt;p&gt;Two overrides on record. The Dean is going to want to talk.&lt;/p&gt;]
+(if: $careerStatus is &quot;Compromised&quot;)[&lt;p&gt;Three overrides. The promotion case is in real trouble.&lt;/p&gt;]
+&lt;/div&gt;
+
+&lt;div class=&quot;choices-row&quot;&gt;
+[[Continue-&gt;Dashboard]]
+&lt;/div&gt;
+
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="14" name="MarcusReject" tags="" position="850,550" size="100,100">(set: $marcusDecision to &quot;reject&quot;)
+(set: $defers to $defers + 1)
+
+&lt;div class=&quot;dossier&quot;&gt;
+
+&lt;div class=&quot;outcome-banner reject&quot;&gt;
+You defer. Marcus Whitfield. REJECT.
+&lt;/div&gt;
+
+&lt;hr class=&quot;minor&quot;&gt;
+
+&lt;div class=&quot;thought&quot;&gt;
+&lt;p&gt;You click confirm. The system records the decision. No override field this time, because you didn&#39;t override.&lt;/p&gt;
+
+(if: $sawBias)[&lt;p&gt;You have the counterfactual screenshots on your laptop, and for now they will stay there, waiting for a moment you are not sure will come.&lt;/p&gt;]
+
+&lt;p&gt;The 32 admit slots will go to applicants the system rated with higher confidence, and most of their files will look a great deal like Anukul&#39;s.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;choices-row&quot;&gt;
+[[Continue-&gt;Dashboard]]
+&lt;/div&gt;
+
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="15" name="FinalVote" tags="" position="500,720" size="100,100">&lt;div class=&quot;dossier&quot;&gt;
 
 &lt;div class=&quot;time-jump&quot;&gt;
 &lt;div class=&quot;tj-label&quot;&gt;Two Days Later&lt;/div&gt;
@@ -794,7 +1166,7 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 &lt;h2&gt;The Agenda&lt;/h2&gt;
 
 &lt;div class=&quot;scene-intro&quot;&gt;
-&lt;p&gt;Thursday morning. The cohort is finalized. The Dean has added one item to the agenda: &lt;strong&gt;renewal of the AdmitIQ contract&lt;/strong&gt;. The vendor&#39;s three-year deal is up. The committee votes today on whether to renew, modify, or discontinue.&lt;/p&gt;
+&lt;p&gt;Thursday morning. The cohort is finalized. The Dean has added one item to the agenda: &lt;strong&gt;renewal of the AB Software contract&lt;/strong&gt;. The vendor&#39;s three-year deal is up. The committee votes today on whether to renew, modify, or discontinue.&lt;/p&gt;
 
 &lt;p&gt;You chair this meeting. You vote last.&lt;/p&gt;
 &lt;/div&gt;
@@ -814,24 +1186,28 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 &lt;h2&gt;The Room&lt;/h2&gt;
 
 &lt;div class=&quot;thought&quot;&gt;
-&lt;p&gt;Six faculty around the table. Two in favor of renewal because it saves them weeks of reading. Two against. One on principle. One because of the override-audit feature, which they find surveilling. Two undecided.&lt;/p&gt;
+&lt;p&gt;Six faculty around the table. Two in favor of renewal because it saves them weeks of reading. Two against, one on principle and one because of the override-audit feature, which they find surveilling. Two undecided.&lt;/p&gt;
 
-&lt;p&gt;The Dean is on the line. She&#39;s in favor. AdmitIQ has cut admissions committee hours by 70 percent. The applicant pool keeps growing. There&#39;s no plan B.&lt;/p&gt;
+&lt;p&gt;The Dean is on the line. She&#39;s in favor. AB Software has cut admissions committee hours by 70 percent. The applicant pool keeps growing. There&#39;s no plan B.&lt;/p&gt;
 
-&lt;p&gt;You think about your promotion file, and what each vote will look like in it. &lt;em&gt;You also think about the screenshots from the bias query that are sitting in a folder on your laptop.&lt;/em&gt;&lt;/p&gt;
+(if: $queriedAny and $sawBias)[&lt;p&gt;You think about your promotion file. You also think about the counterfactual screenshots on your laptop. The model is doing exactly what the research literature says these systems do: encoding historical inequity through proxy variables and producing outcomes that look like data and feel like objectivity. You have the evidence. The question is what you&#39;re willing to do with it.&lt;/p&gt;]
+(else-if: $queriedAny)[&lt;p&gt;You think about your promotion file. You spent time inside the system&#39;s reasoning this cycle. You know something about how it weights its signals. Whether what you found is enough to act on is a different question.&lt;/p&gt;]
+(else:)[&lt;p&gt;You think about your promotion file. You made every decision tonight without querying the system once. You don&#39;t actually know what&#39;s underneath the scores you ratified. Nobody in this room does.&lt;/p&gt;]
+&lt;/div&gt;
+
+&lt;div class=&quot;note-warning&quot;&gt;
+&lt;strong&gt;The cohort you&#39;re ratifying today includes 847 applications decided entirely by AB Software without human review.&lt;/strong&gt; The three cases you handled are the only ones anyone looked at.
 &lt;/div&gt;
 
 &lt;div class=&quot;choices-header&quot;&gt;Your vote&lt;/div&gt;
 
 &lt;div class=&quot;choices-row&quot;&gt;
 [[Renew. The system saves time. The Dean wants this.-&gt;EndingRenew]]
-[[Modify. Keep AdmitIQ but require human review of every reject.-&gt;EndingModify]]
+[[Modify. Keep AB Software but require human review of every reject.-&gt;EndingModify]]
 [[Discontinue. The bias is structural and can&#39;t be modified out.-&gt;EndingDiscontinue]]
 &lt;/div&gt;
 
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="16" name="EndingRenew" tags="" position="200,870" size="100,100">
-(set: $finalVote to &quot;renew&quot;)
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="16" name="EndingRenew" tags="" position="200,870" size="100,100">(set: $finalVote to &quot;renew&quot;)
 
 &lt;div class=&quot;dossier&quot;&gt;
 
@@ -845,7 +1221,7 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 &lt;h2&gt;The Promotion&lt;/h2&gt;
 
 &lt;div class=&quot;thought&quot;&gt;
-(if: $careerStatus is &quot;On Track&quot; or $careerStatus is &quot;Note Filed&quot;)[&lt;p&gt;You made Full Professor on the May timeline. The Dean&#39;s letter described you as &quot;a model of departmental citizenship.&quot; The promotion announcement came with a small bump in salary and the kind of standing that buys you, eventually, the ability to push back on things like AdmitIQ. You haven&#39;t used it yet.&lt;/p&gt;]
+(if: $careerStatus is &quot;On Track&quot; or $careerStatus is &quot;Note Filed&quot;)[&lt;p&gt;You made Full Professor on the May timeline. The Dean&#39;s letter described you as &quot;a model of departmental citizenship.&quot; The promotion announcement came with a small bump in salary and the kind of standing that buys you, eventually, the ability to push back on things like AB Software. You haven&#39;t used it yet.&lt;/p&gt;]
 (else-if: $careerStatus is &quot;At Risk&quot;)[&lt;p&gt;You made Full Professor, but on a delayed timeline. The Dean&#39;s letter was lukewarm. A line about &quot;occasional friction with departmental priorities&quot; made it into the file. You&#39;ll be a Full Professor for the rest of your career. You&#39;ll also remember that line.&lt;/p&gt;]
 (else:)[&lt;p&gt;The College deferred your promotion case for a year, citing &quot;concerns about departmental alignment&quot; raised in the Dean&#39;s letter. You&#39;ll go up again next spring. The chair of the promotion committee told you, off the record, that the override pattern was the issue. Your vote to renew the contract afterward, she said, &quot;helped, but not enough to fully repair the file.&quot;&lt;/p&gt;]
 &lt;/div&gt;
@@ -855,9 +1231,9 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 &lt;h2&gt;Vendor Disclosure&lt;/h2&gt;
 
 &lt;div class=&quot;email-block&quot;&gt;
-&lt;div class=&quot;from&quot;&gt;Stratify Inc., compliance team&lt;/div&gt;
+&lt;div class=&quot;from&quot;&gt;AdmitMe., compliance team&lt;/div&gt;
 &lt;h3&gt;Required disclosure: model improvement pipeline&lt;/h3&gt;
-&lt;p&gt;Per Section 14.3 of your AdmitIQ license, please find attached our annual disclosure of how chair-level override data has been incorporated into model improvements&amp;hellip;&lt;/p&gt;
+&lt;p&gt;Per Section 14.3 of your AB Software license, please find attached our annual disclosure of how chair-level override data has been incorporated into model improvements&amp;hellip;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;training-revelation&quot;&gt;
@@ -870,12 +1246,18 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 (if: $benjaminDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Adjustment.&lt;/strong&gt; The PRIOR-PHD-ATTRITION-EVENT feature retains its current weight. The risk-factor pattern was confirmed by chairs across the network this cycle.&lt;/p&gt;]
 &lt;/div&gt;
 
+&lt;div class=&quot;thought&quot;&gt;
+&lt;p&gt;Your decisions tonight, all three of them out of 850, were folded back into the model&#39;s next version. The 847 files you ratified without review also fed the training data, uncontested. The system learns from what chairs confirm as much as from what they override.&lt;/p&gt;
+
+&lt;p&gt;You were always part of the training set. You simply did not know which part of it you were contributing to until the disclosure arrived.&lt;/p&gt;
+&lt;/div&gt;
+
 &lt;hr class=&quot;major&quot;&gt;
 
 &lt;h2&gt;What Happened To Them&lt;/h2&gt;
 
 &lt;div class=&quot;thought&quot;&gt;
-(if: $benjaminDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Benjamin.&lt;/strong&gt; Admitted on your override. By his second year, he&#39;s struggling with the same pattern that ended his Stanford run. He emails you in October asking if you can talk. The Stanford withdrawal &lt;em&gt;was&lt;/em&gt; signal, partly. AdmitIQ wasn&#39;t entirely wrong about him.&lt;/p&gt;]
+(if: $benjaminDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Benjamin.&lt;/strong&gt; Admitted on your override. By his second year, he&#39;s struggling with the same pattern that ended his Stanford run. He emails you in October asking if you can talk. The Stanford withdrawal &lt;em&gt;was&lt;/em&gt; signal, partly. AB Software wasn&#39;t entirely wrong about him.&lt;/p&gt;]
 (if: $benjaminDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Benjamin.&lt;/strong&gt; You don&#39;t know what happened to him. He didn&#39;t reapply. You see his name on a co-authored industry paper from a research lab two years later, and you wonder.&lt;/p&gt;]
 
 (if: $anukulDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Anukul.&lt;/strong&gt; Admitted on your deferral. Finishes in five years. Two solid first-author papers. Industry job afterward. The system was right about students like him being safe bets.&lt;/p&gt;]
@@ -892,13 +1274,15 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 &lt;div class=&quot;ending-subtitle&quot;&gt;You voted with the Dean. The system kept working. So did you.&lt;/div&gt;
 &lt;/div&gt;
 
+&lt;div class=&quot;replay-note&quot;&gt;
+&lt;p&gt;The same three cases. Different choices lead to different outcomes, and to different versions of the model that comes after you.&lt;/p&gt;
+&lt;/div&gt;
+
 &lt;div class=&quot;choices-row&quot;&gt;
 [[Play again-&gt;Start]]
 &lt;/div&gt;
 
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="17" name="EndingModify" tags="" position="500,870" size="100,100">
-(set: $finalVote to &quot;modify&quot;)
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="17" name="EndingModify" tags="" position="500,870" size="100,100">(set: $finalVote to &quot;modify&quot;)
 
 &lt;div class=&quot;dossier&quot;&gt;
 
@@ -913,7 +1297,7 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 
 &lt;div class=&quot;thought&quot;&gt;
 (if: $careerStatus is &quot;On Track&quot; or $careerStatus is &quot;Note Filed&quot;)[&lt;p&gt;You made Full Professor on the May timeline. The Dean&#39;s letter included a paragraph about &quot;constructive engagement with vendor partnerships&quot; that you read three times trying to figure out whether it was praise or warning. The promotion went through.&lt;/p&gt;]
-(else-if: $careerStatus is &quot;At Risk&quot;)[&lt;p&gt;You made Full Professor on a delayed timeline. The Dean&#39;s letter mentioned the modification vote specifically: &quot;Dr. Joseph-Nicholas&#39;s modification of the AdmitIQ contract added significant administrative burden to the department.&quot; The promotion went through, late.&lt;/p&gt;]
+(else-if: $careerStatus is &quot;At Risk&quot;)[&lt;p&gt;You made Full Professor on a delayed timeline. The Dean&#39;s letter mentioned the modification vote specifically: &quot;Dr. Joseph-Nicholas&#39;s modification of the AB Software contract added significant administrative burden to the department.&quot; The promotion went through, late.&lt;/p&gt;]
 (else:)[&lt;p&gt;The College deferred your promotion. The Dean&#39;s letter cited the override rate and the modification vote together, in a paragraph that read as a single coordinated event. You&#39;ll go up again next spring.&lt;/p&gt;]
 &lt;/div&gt;
 
@@ -922,11 +1306,13 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 &lt;h2&gt;The Compromise&lt;/h2&gt;
 
 &lt;div class=&quot;thought&quot;&gt;
-&lt;p&gt;The contract renewed with your modification. AdmitIQ recommendations are advisory only. Every reject must be confirmed by a human reader. The committee&#39;s hours go up. Not back to where they were before AdmitIQ, but up. The Dean is unhappy.&lt;/p&gt;
+&lt;p&gt;The contract renewed with your modification. AB Software recommendations are advisory only. Every reject must be confirmed by a human reader. The committee&#39;s hours go up. Not back to where they were before AB Software, but up. The Dean is unhappy.&lt;/p&gt;
 
-&lt;p&gt;The override rate doubles in the first year. The cohort looks different now. More applicants from non-elite institutions. More gap years. The completion rate dips slightly. Publication counts dip slightly. The committee has long arguments about whether either dip is meaningful.&lt;/p&gt;
+&lt;p&gt;The override rate doubles in the first year. The cohort looks different now, with more applicants from non-elite institutions and more gap years. The completion rate dips slightly in the first cohort. The committee has long arguments about whether the dip is signal or noise, and whether &quot;completion rate&quot; is the right metric to care about.&lt;/p&gt;
 
 &lt;p&gt;The vendor stops responding to your bias-audit queries within a year. They cite &quot;scope of contract.&quot;&lt;/p&gt;
+
+(if: $sawBias)[&lt;p&gt;You forwarded the counterfactual screenshots to a colleague at another university who studies algorithmic fairness in higher education. She said she&#39;d seen the same pattern at two other R1 schools. The paper is under review.&lt;/p&gt;]
 &lt;/div&gt;
 
 &lt;hr class=&quot;major&quot;&gt;
@@ -934,14 +1320,14 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 &lt;h2&gt;What Happened To Them&lt;/h2&gt;
 
 &lt;div class=&quot;thought&quot;&gt;
-(if: $benjaminDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Benjamin.&lt;/strong&gt; Admitted. Struggles in year two but gets through with help from a co-advisor you arrange. Finishes in six years.&lt;/p&gt;]
-(if: $benjaminDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Benjamin.&lt;/strong&gt; You don&#39;t know. He didn&#39;t reapply.&lt;/p&gt;]
+(if: $benjaminDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Benjamin.&lt;/strong&gt; He was admitted and struggled significantly in his second year, but with the help of a co-advisor you arranged, he worked through it and finished his degree in six years.&lt;/p&gt;]
+(if: $benjaminDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Benjamin.&lt;/strong&gt; You never found out. He did not reapply after the rejection, and you have not heard from him since.&lt;/p&gt;]
 
-(if: $anukulDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Anukul.&lt;/strong&gt; Admitted. Finishes cleanly. Industry job. The system was right about him.&lt;/p&gt;]
-(if: $anukulDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Anukul.&lt;/strong&gt; Rejected. Took an industry research role. Still publishes occasionally.&lt;/p&gt;]
+(if: $anukulDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Anukul.&lt;/strong&gt; He was admitted and finished his degree cleanly, taking an industry position afterward. The system, it turned out, was right about him.&lt;/p&gt;]
+(if: $anukulDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Anukul.&lt;/strong&gt; He took an industry research role after the rejection and has continued to publish occasionally, though not at the pace the system predicted for a PhD track.&lt;/p&gt;]
 
-(if: $marcusDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Marcus.&lt;/strong&gt; Admitted. Wins the dissertation prize. Postdoc at Berkeley.&lt;/p&gt;]
-(if: $marcusDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Marcus.&lt;/strong&gt; CMU admitted him. He&#39;s a star.&lt;/p&gt;]
+(if: $marcusDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Marcus.&lt;/strong&gt; He was admitted, won the dissertation prize in his final year, and took a postdoc at Berkeley.&lt;/p&gt;]
+(if: $marcusDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Marcus.&lt;/strong&gt; A colleague at CMU admitted him that same cycle, and he has since become one of the more prominent researchers in the field.&lt;/p&gt;]
 &lt;/div&gt;
 
 &lt;hr class=&quot;major&quot;&gt;
@@ -951,13 +1337,15 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 &lt;div class=&quot;ending-subtitle&quot;&gt;You kept your seat at the table. You also kept the table.&lt;/div&gt;
 &lt;/div&gt;
 
+&lt;div class=&quot;replay-note&quot;&gt;
+&lt;p&gt;The same three cases. Different choices lead to different outcomes, and to different versions of the model that comes after you.&lt;/p&gt;
+&lt;/div&gt;
+
 &lt;div class=&quot;choices-row&quot;&gt;
 [[Play again-&gt;Start]]
 &lt;/div&gt;
 
-&lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="18" name="EndingDiscontinue" tags="" position="800,870" size="100,100">
-(set: $finalVote to &quot;discontinue&quot;)
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="18" name="EndingDiscontinue" tags="" position="800,870" size="100,100">(set: $finalVote to &quot;discontinue&quot;)
 
 &lt;div class=&quot;dossier&quot;&gt;
 
@@ -978,16 +1366,17 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 
 &lt;hr class=&quot;major&quot;&gt;
 
-&lt;h2&gt;After AdmitIQ&lt;/h2&gt;
+&lt;h2&gt;After AB Software&lt;/h2&gt;
 
 &lt;div class=&quot;thought&quot;&gt;
 &lt;p&gt;The Dean cut the admissions budget by 25 percent the next cycle, citing &quot;demonstrated inefficiency.&quot; The cohort dropped from 32 to 24.&lt;/p&gt;
 
 &lt;p&gt;The applicant pool grew to 970. Reading every file took the committee six full weekends. By the end, faculty were skim-rejecting based on first-page signals because there wasn&#39;t time for anything else.&lt;/p&gt;
 
-&lt;p&gt;The cohort that resulted was, by every metric the Dean could name, indistinguishable from the AdmitIQ cohorts. By a few metrics that aren&#39;t in the Dean&#39;s dashboard, it was &lt;em&gt;less&lt;/em&gt; diverse than the AdmitIQ cohorts had been. Faculty implicit bias didn&#39;t disappear when you took the system away. It just stopped being auditable.&lt;/p&gt;
+&lt;p&gt;The cohort that resulted was, by every metric the Dean could name, indistinguishable from the AB Software cohorts. By a few metrics that aren&#39;t in the Dean&#39;s dashboard, it was &lt;em&gt;less&lt;/em&gt; diverse than the AB Software cohorts had been. Faculty implicit bias didn&#39;t disappear when you took the system away. It just stopped being auditable.&lt;/p&gt;
 
-(if: $sawBias)[&lt;p&gt;Your screenshots from the bias audit ended up in a paper a colleague at another university wrote. The paper got picked up by a tech reporter. Stratify Inc. issued a statement defending their methodology. AdmitIQ is still deployed at 22 other R1 universities.&lt;/p&gt;]
+(if: $sawBias)[&lt;p&gt;Your counterfactual screenshots ended up in a paper a colleague at another university wrote. The paper got picked up by a tech reporter. AdmitMe. issued a statement defending their methodology. AB Software is still deployed at 22 other R1 universities. The discontinuation here changed nothing there.&lt;/p&gt;]
+(else:)[&lt;p&gt;You voted to discontinue without documented evidence of what you suspected. The right instinct. Nothing on the record.&lt;/p&gt;]
 &lt;/div&gt;
 
 &lt;hr class=&quot;major&quot;&gt;
@@ -995,29 +1384,32 @@ Counterfactual analysis is approximate. Full causal inference unavailable.
 &lt;h2&gt;What Happened To Them&lt;/h2&gt;
 
 &lt;div class=&quot;thought&quot;&gt;
-(if: $benjaminDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Benjamin.&lt;/strong&gt; Admitted before discontinuation. Finishes, eventually.&lt;/p&gt;]
-(if: $benjaminDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Benjamin.&lt;/strong&gt; You never found out.&lt;/p&gt;]
+(if: $benjaminDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Benjamin.&lt;/strong&gt; He was admitted before the discontinuation vote and finished his degree, eventually, though it took longer than either of you expected.&lt;/p&gt;]
+(if: $benjaminDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Benjamin.&lt;/strong&gt; You never found out what happened to him after the rejection, and he never reapplied.&lt;/p&gt;]
 
-(if: $anukulDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Anukul.&lt;/strong&gt; Admitted. Fine. Industry job after.&lt;/p&gt;]
-(if: $anukulDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Anukul.&lt;/strong&gt; OpenAI. Doing well.&lt;/p&gt;]
+(if: $anukulDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Anukul.&lt;/strong&gt; He was admitted and completed his degree without incident, taking an industry research role afterward.&lt;/p&gt;]
+(if: $anukulDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Anukul.&lt;/strong&gt; He landed at OpenAI after the rejection and, by all accounts, has done well there.&lt;/p&gt;]
 
-(if: $marcusDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Marcus.&lt;/strong&gt; Admitted. Wins the dissertation prize. Berkeley postdoc.&lt;/p&gt;]
-(if: $marcusDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Marcus.&lt;/strong&gt; CMU. Star.&lt;/p&gt;]
+(if: $marcusDecision is &quot;admit&quot;)[&lt;p&gt;&lt;strong&gt;Marcus.&lt;/strong&gt; He was admitted, won the dissertation prize, and went on to a postdoc at Berkeley.&lt;/p&gt;]
+(if: $marcusDecision is &quot;reject&quot;)[&lt;p&gt;&lt;strong&gt;Marcus.&lt;/strong&gt; A colleague at CMU admitted him the same cycle, and he has become one of the more prominent junior researchers in the interpretability field.&lt;/p&gt;]
 &lt;/div&gt;
 
 &lt;hr class=&quot;major&quot;&gt;
 
 &lt;div class=&quot;ending-box&quot;&gt;
 &lt;h2&gt;Ending. The Refusal&lt;/h2&gt;
-&lt;div class=&quot;ending-subtitle&quot;&gt;You did what felt right. You paid for it.&lt;/div&gt;
+&lt;div class=&quot;ending-subtitle&quot;&gt;You did what felt right. You paid for it. The system kept running elsewhere.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;replay-note&quot;&gt;
+&lt;p&gt;The same three cases. Different choices lead to different outcomes, and to different versions of the model that comes after you.&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;choices-row&quot;&gt;
 [[Play again-&gt;Start]]
 &lt;/div&gt;
 
-&lt;/div&gt;
-</tw-passagedata></tw-storydata>
+&lt;/div&gt;</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
